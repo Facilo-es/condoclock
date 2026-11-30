@@ -1,5 +1,7 @@
 # CondoClock – Condo & HOA Records and Meeting Notices
 
+**More info:** https://facilo.es/proyectos/condoclock/
+
 **What it is:** a free WordPress plugin that gives your association an owners-only records page and a public meeting notices page.
 
 **Who it's for:** Florida condo associations with 25 or more units, HOAs with 100 or more parcels, and the managers and web designers who run their sites.
