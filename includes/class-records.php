@@ -41,8 +41,8 @@ class Records {
 			'capability_type'     => 'post',
 			'map_meta_cap'        => true,
 		);
-		register_post_type( 'condoclock_record', $common + array( 'label' => __( 'Records', 'condoclock' ) ) );
-		register_post_type( 'condoclock_meeting', $common + array( 'label' => __( 'Notices', 'condoclock' ) ) );
+		register_post_type( 'condoclock_record', $common + array( 'label' => __( 'Records', 'facilo-condoclock' ) ) );
+		register_post_type( 'condoclock_meeting', $common + array( 'label' => __( 'Notices', 'facilo-condoclock' ) ) );
 	}
 
 	/**
@@ -75,14 +75,14 @@ class Records {
 			)
 		);
 		if ( ! Rules::category( $args['category'] ) ) {
-			return new \WP_Error( 'condoclock_category', __( 'Pick a category for this record.', 'condoclock' ) );
+			return new \WP_Error( 'condoclock_category', __( 'Pick a category for this record.', 'facilo-condoclock' ) );
 		}
 		$received = self::clean_date( $args['received'] );
 		if ( ! $received ) {
-			return new \WP_Error( 'condoclock_date', __( 'Enter the date received or created, such as 2027-03-10.', 'condoclock' ) );
+			return new \WP_Error( 'condoclock_date', __( 'Enter the date received or created, such as 2027-03-10.', 'facilo-condoclock' ) );
 		}
 		if ( $received > self::today() ) {
-			return new \WP_Error( 'condoclock_future', __( 'The date received or created can\'t be in the future.', 'condoclock' ) );
+			return new \WP_Error( 'condoclock_future', __( 'The date received or created can\'t be in the future.', 'facilo-condoclock' ) );
 		}
 		$video = $args['video'] ? esc_url_raw( $args['video'], array( 'http', 'https' ) ) : '';
 		$title = trim( wp_strip_all_tags( $args['title'] ) );
@@ -90,7 +90,7 @@ class Records {
 			$title = self::tidy_title( $args['file']['name'] );
 		}
 		if ( '' === $title ) {
-			$title = $video ? __( 'Meeting recording', 'condoclock' ) : __( 'Untitled record', 'condoclock' );
+			$title = $video ? __( 'Meeting recording', 'facilo-condoclock' ) : __( 'Untitled record', 'facilo-condoclock' );
 		}
 		$id = wp_insert_post(
 			array(
@@ -169,7 +169,7 @@ class Records {
 	 */
 	public static function post( $id ) {
 		if ( ! self::has_content( $id ) ) {
-			return new \WP_Error( 'condoclock_empty', __( 'Add the file or the recording link before posting.', 'condoclock' ) );
+			return new \WP_Error( 'condoclock_empty', __( 'Add the file or the recording link before posting.', 'facilo-condoclock' ) );
 		}
 		update_post_meta( $id, '_cc_status', 'posted' );
 		update_post_meta( $id, '_cc_posted', gmdate( 'Y-m-d H:i:s' ) );
@@ -366,7 +366,7 @@ class Records {
 		}
 		$reason = trim( sanitize_text_field( $reason ) );
 		if ( '' === $reason ) {
-			return new \WP_Error( 'condoclock_reason', __( 'Say why this category doesn\'t apply to your association.', 'condoclock' ) );
+			return new \WP_Error( 'condoclock_reason', __( 'Say why this category doesn\'t apply to your association.', 'facilo-condoclock' ) );
 		}
 		$na[ $key ] = array(
 			'reason' => mb_substr( $reason, 0, 200 ),
@@ -443,18 +443,6 @@ class Records {
 	}
 
 	/**
-	 * Stops unless the user may manage records and the nonce is right.
-	 *
-	 * @param string $action Nonce action.
-	 */
-	private static function guard( $action ) {
-		if ( ! condoclock_can_manage() ) {
-			wp_die( esc_html__( 'You don\'t have permission to manage records.', 'condoclock' ), '', array( 'response' => 403 ) );
-		}
-		check_admin_referer( $action );
-	}
-
-	/**
 	 * Uploaded files from a multi-file input, one array each.
 	 *
 	 * @param string $field Input name.
@@ -526,8 +514,10 @@ class Records {
 	 * Adds records from the board's form (one or many files).
 	 */
 	public static function handle_add() {
-		self::guard( 'condoclock_add_records' );
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked in guard().
+		if ( ! condoclock_can_manage() ) {
+			wp_die( esc_html__( 'You don\'t have permission to manage records.', 'facilo-condoclock' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'condoclock_add_records' );
 		$cat      = isset( $_POST['category'] ) ? sanitize_key( wp_unslash( $_POST['category'] ) ) : '';
 		$title    = isset( $_POST['title'] ) ? sanitize_text_field( wp_unslash( $_POST['title'] ) ) : '';
 		$received = isset( $_POST['received'] ) ? sanitize_text_field( wp_unslash( $_POST['received'] ) ) : self::today();
@@ -535,12 +525,11 @@ class Records {
 		$meeting  = isset( $_POST['meeting'] ) ? absint( $_POST['meeting'] ) : 0;
 		$note     = isset( $_POST['note'] ) ? sanitize_textarea_field( wp_unslash( $_POST['note'] ) ) : '';
 		$post     = isset( $_POST['do'] ) && 'post' === $_POST['do'];
-		// phpcs:enable
-		$back  = array(
+		$back     = array(
 			'page' => 'condoclock',
 			'cat'  => $cat,
 		);
-		$files = self::uploaded( 'files' );
+		$files    = self::uploaded( 'files' );
 		if ( ! $files && ! $video ) {
 			$pending = condoclock_is_pro() && ! $post && '' !== $title;
 			if ( ! $pending ) {
@@ -610,14 +599,15 @@ class Records {
 	 * Post, replace, withdraw, archive or delete one record.
 	 */
 	public static function handle_action() {
-		self::guard( 'condoclock_record' );
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked in guard().
+		if ( ! condoclock_can_manage() ) {
+			wp_die( esc_html__( 'You don\'t have permission to manage records.', 'facilo-condoclock' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'condoclock_record' );
 		$id   = isset( $_POST['record'] ) ? absint( $_POST['record'] ) : 0;
 		$do   = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
 		$conf = isset( $_POST['confirm'] ) ? sanitize_text_field( wp_unslash( $_POST['confirm'] ) ) : '';
 		$tick = ! empty( $_POST['checked'] );
-		// phpcs:enable
-		$r = self::get( $id );
+		$r    = self::get( $id );
 		if ( ! $r ) {
 			self::back( array( 'page' => 'condoclock' ) );
 		}
@@ -693,14 +683,15 @@ class Records {
 	 * Marks a category "not applicable", or clears it.
 	 */
 	public static function handle_na() {
-		self::guard( 'condoclock_na' );
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked in guard().
+		if ( ! condoclock_can_manage() ) {
+			wp_die( esc_html__( 'You don\'t have permission to manage records.', 'facilo-condoclock' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'condoclock_na' );
 		$cat    = isset( $_POST['category'] ) ? sanitize_key( wp_unslash( $_POST['category'] ) ) : '';
 		$clear  = ! empty( $_POST['clear'] );
 		$reason = isset( $_POST['reason'] ) ? sanitize_text_field( wp_unslash( $_POST['reason'] ) ) : '';
 		$show   = ! empty( $_POST['show'] );
 		$from   = isset( $_POST['from'] ) ? sanitize_key( wp_unslash( $_POST['from'] ) ) : '';
-		// phpcs:enable
 		if ( ! Rules::category( $cat ) ) {
 			self::back( array( 'page' => 'condoclock' ) );
 		}

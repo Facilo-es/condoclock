@@ -7,7 +7,7 @@
 	"icon": "calendar-alt",
 	"description": "Upcoming meetings with their notice, agenda and documents, then past notices.",
 	"keywords": [ "condo", "hoa", "meeting", "notice", "agenda" ],
-	"textdomain": "condoclock",
+	"textdomain": "facilo-condoclock",
 	"supports": { "html": false, "multiple": false },
 	"editorScript": "condoclock-blocks-editor"
 }

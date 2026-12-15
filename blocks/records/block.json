@@ -7,7 +7,7 @@
 	"icon": "lock",
 	"description": "The association's records, shown only to logged-in owners.",
 	"keywords": [ "condo", "hoa", "owners", "records" ],
-	"textdomain": "condoclock",
+	"textdomain": "facilo-condoclock",
 	"supports": { "html": false, "multiple": false },
 	"editorScript": "condoclock-blocks-editor"
 }

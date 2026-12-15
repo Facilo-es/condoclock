@@ -21,11 +21,11 @@ class Privacy {
 	 */
 	private static function fields() {
 		return array(
-			'condoclock_unit'        => __( 'Unit or lot number', 'condoclock' ),
-			'condoclock_employee'    => __( 'Employed by the association', 'condoclock' ),
-			'condoclock_invited'     => __( 'Login sent', 'condoclock' ),
-			'condoclock_last_login'  => __( 'Last login to owners\' records', 'condoclock' ),
-			'condoclock_approved_by' => __( 'User ID that gave access', 'condoclock' ),
+			'condoclock_unit'        => __( 'Unit or lot number', 'facilo-condoclock' ),
+			'condoclock_employee'    => __( 'Employed by the association', 'facilo-condoclock' ),
+			'condoclock_invited'     => __( 'Login sent', 'facilo-condoclock' ),
+			'condoclock_last_login'  => __( 'Last login to owners\' records', 'facilo-condoclock' ),
+			'condoclock_approved_by' => __( 'User ID that gave access', 'facilo-condoclock' ),
 		);
 	}
 
@@ -46,7 +46,7 @@ class Privacy {
 	 */
 	public static function exporters( $registered ) {
 		$registered['condoclock'] = array(
-			'exporter_friendly_name' => __( 'CondoClock owner access', 'condoclock' ),
+			'exporter_friendly_name' => __( 'CondoClock owner access', 'facilo-condoclock' ),
 			'callback'               => array( __CLASS__, 'export' ),
 		);
 		return $registered;
@@ -60,7 +60,7 @@ class Privacy {
 	 */
 	public static function erasers( $registered ) {
 		$registered['condoclock'] = array(
-			'eraser_friendly_name' => __( 'CondoClock owner access', 'condoclock' ),
+			'eraser_friendly_name' => __( 'CondoClock owner access', 'facilo-condoclock' ),
 			'callback'             => array( __CLASS__, 'erase' ),
 		);
 		return $registered;
@@ -84,7 +84,7 @@ class Privacy {
 				if ( in_array( $key, array( 'condoclock_invited', 'condoclock_last_login' ), true ) ) {
 					$value = condoclock_datetime( (int) $value );
 				} elseif ( 'condoclock_employee' === $key ) {
-					$value = $value ? __( 'Yes', 'condoclock' ) : __( 'No', 'condoclock' );
+					$value = $value ? __( 'Yes', 'facilo-condoclock' ) : __( 'No', 'facilo-condoclock' );
 				}
 				$data[] = array(
 					'name'  => $label,
@@ -96,7 +96,7 @@ class Privacy {
 		if ( $data ) {
 			$items[] = array(
 				'group_id'    => 'condoclock',
-				'group_label' => __( 'Owners\' records access', 'condoclock' ),
+				'group_label' => __( 'Owners\' records access', 'facilo-condoclock' ),
 				'item_id'     => 'condoclock-' . $user->ID,
 				'data'        => $data,
 			);
@@ -152,8 +152,8 @@ class Privacy {
 		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
 			return;
 		}
-		$text  = '<p>' . __( 'If you are an owner, the association keeps your name, email address and unit or lot number so you can log in to the owners\' records. We record when your login was sent and when you last opened the records.', 'condoclock' ) . '</p>';
-		$text .= '<p>' . __( 'This information stays on this website. It is not shared with the makers of the CondoClock plugin. You can ask the association for a copy of it or to remove it.', 'condoclock' ) . '</p>';
+		$text  = '<p>' . __( 'If you are an owner, the association keeps your name, email address and unit or lot number so you can log in to the owners\' records. We record when your login was sent and when you last opened the records.', 'facilo-condoclock' ) . '</p>';
+		$text .= '<p>' . __( 'This information stays on this website. It is not shared with the makers of the CondoClock plugin. You can ask the association for a copy of it or to remove it.', 'facilo-condoclock' ) . '</p>';
 		wp_add_privacy_policy_content( 'CondoClock', wp_kses_post( wpautop( $text, false ) ) );
 	}
 }

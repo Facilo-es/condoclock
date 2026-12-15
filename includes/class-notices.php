@@ -133,13 +133,13 @@ class Notices {
 		);
 		$start = self::to_utc( $args['date'], $args['time'] );
 		if ( ! $start ) {
-			return new \WP_Error( 'condoclock_when', __( 'Enter the meeting date and time.', 'condoclock' ) );
+			return new \WP_Error( 'condoclock_when', __( 'Enter the meeting date and time.', 'facilo-condoclock' ) );
 		}
 		$types = Rules::meeting_types();
 		$type  = isset( $types[ $args['type'] ] ) ? $args['type'] : '';
 		$title = trim( sanitize_text_field( $args['title'] ) );
 		if ( '' === $title ) {
-			$title = $type ? $types[ $type ]['name'] : __( 'Meeting', 'condoclock' );
+			$title = $type ? $types[ $type ]['name'] : __( 'Meeting', 'facilo-condoclock' );
 		}
 		$data = array(
 			'post_type'   => 'condoclock_meeting',
@@ -212,7 +212,7 @@ class Notices {
 	 */
 	public static function handle() {
 		if ( ! condoclock_can_manage() ) {
-			wp_die( esc_html__( 'You don\'t have permission to manage notices.', 'condoclock' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You don\'t have permission to manage notices.', 'facilo-condoclock' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( 'condoclock_notice' );
 		$id   = isset( $_POST['meeting'] ) ? absint( $_POST['meeting'] ) : 0;

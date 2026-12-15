@@ -135,12 +135,12 @@ class Files {
 		$name  = sanitize_file_name( $name );
 		$check = wp_check_filetype_and_ext( $source, $name, self::mimes() );
 		if ( empty( $check['ext'] ) || empty( $check['type'] ) ) {
-			return new \WP_Error( 'condoclock_type', __( 'This type of file can\'t be posted. Use PDF, Word (DOCX), Excel (XLSX), JPG, PNG or text.', 'condoclock' ) );
+			return new \WP_Error( 'condoclock_type', __( 'This type of file can\'t be posted. Use PDF, Word (DOCX), Excel (XLSX), JPG, PNG or text.', 'facilo-condoclock' ) );
 		}
 		list( $path ) = self::dir();
 		$target       = $path . '/' . self::random_name( $path, $name, '.' . $check['ext'] );
 		if ( ! copy( $source, $target ) ) {
-			return new \WP_Error( 'condoclock_copy', __( 'The file could not be saved. Check the uploads folder can be written to.', 'condoclock' ) );
+			return new \WP_Error( 'condoclock_copy', __( 'The file could not be saved. Check the uploads folder can be written to.', 'facilo-condoclock' ) );
 		}
 		return self::info( $target, $name, $check['type'] );
 	}
@@ -331,8 +331,8 @@ class Files {
 	 */
 	private static function deny( $code ) {
 		nocache_headers();
-		$msg = 403 === $code ? __( 'Log in as an owner to open this file. If you were logged in, go back to the records page and open it again.', 'condoclock' ) : __( 'This file is no longer here.', 'condoclock' );
-		wp_die( esc_html( $msg ), esc_html__( 'Owners\' records', 'condoclock' ), array( 'response' => (int) $code ) );
+		$msg = 403 === $code ? __( 'Log in as an owner to open this file. If you were logged in, go back to the records page and open it again.', 'facilo-condoclock' ) : __( 'This file is no longer here.', 'facilo-condoclock' );
+		wp_die( esc_html( $msg ), esc_html__( 'Owners\' records', 'facilo-condoclock' ), array( 'response' => (int) $code ) );
 	}
 
 	/**

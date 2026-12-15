@@ -1,4 +1,4 @@
-=== CondoClock – Condo & HOA Records and Meeting Notices ===
+=== Facilo CondoClock ===
 Contributors: facilo
 Tags: condo, hoa, condominium, homeowners association, meeting notices
 Requires at least: 6.6

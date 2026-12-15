@@ -43,13 +43,13 @@ class Blocks {
 	public static function presets() {
 		$presets = array(
 			'clean'   => array(
-				'name'  => __( 'Clean', 'condoclock' ),
+				'name'  => __( 'Clean', 'facilo-condoclock' ),
 				'class' => 'op-clean',
 				'vars'  => '',
 				'swat'  => array( '#ffffff', '#2F5BEA', '#13213C' ),
 			),
 			'classic' => array(
-				'name'  => __( 'Classic', 'condoclock' ),
+				'name'  => __( 'Classic', 'facilo-condoclock' ),
 				'class' => 'op-classic',
 				'vars'  => '',
 				'swat'  => array( '#FFFDF8', '#1F3B3C', '#A88F6A' ),
@@ -141,11 +141,11 @@ class Blocks {
 	 */
 	public static function records() {
 		$class = self::assets();
-		$html  = '<div class="' . esc_attr( $class ) . '">' . self::heading( __( 'Owners\' records', 'condoclock' ) );
+		$html  = '<div class="' . esc_attr( $class ) . '">' . self::heading( __( 'Owners\' records', 'facilo-condoclock' ) );
 		if ( ! current_user_can( 'condoclock_view_records' ) ) {
 			$lede = is_user_logged_in()
-				? __( 'Your account can\'t open the owners\' records yet. Ask the board to give you access.', 'condoclock' )
-				: __( 'Log in to see the association\'s records.', 'condoclock' );
+				? __( 'Your account can\'t open the owners\' records yet. Ask the board to give you access.', 'facilo-condoclock' )
+				: __( 'Log in to see the association\'s records.', 'facilo-condoclock' );
 			return $html . self::gate( $lede ) . '</div>';
 		}
 		wp_enqueue_script( 'condoclock-owners' );
@@ -154,14 +154,14 @@ class Blocks {
 		$na      = Records::na();
 		$side    = self::side();
 		$html   .= '<div class="op-cols' . ( $side ? '' : ' op-one' ) . '"><div class="op-list">';
-		$html   .= '<label class="op-search">' . wp_kses( condoclock_icon( 'find' ), condoclock_kses_svg() ) . '<span class="screen-reader-text">' . esc_html__( 'Search records', 'condoclock' ) . '</span><input type="search" placeholder="' . esc_attr__( 'Search records', 'condoclock' ) . '"></label>';
+		$html   .= '<label class="op-search">' . wp_kses( condoclock_icon( 'find' ), condoclock_kses_svg() ) . '<span class="screen-reader-text">' . esc_html__( 'Search records', 'facilo-condoclock' ) . '</span><input type="search" placeholder="' . esc_attr__( 'Search records', 'facilo-condoclock' ) . '"></label>';
 		$any     = false;
 		foreach ( Rules::categories() as $key => $cat ) {
 			$items = isset( $grouped[ $key ] ) ? $grouped[ $key ] : array();
 			if ( ! $items ) {
 				if ( isset( $na[ $key ] ) && ! empty( $na[ $key ]['show'] ) && ! empty( $s['show_na_reason'] ) ) {
 					/* translators: %s: the board's reason. */
-					$html .= '<section class="op-sec"><h3>' . esc_html( $cat['name'] ) . '</h3><div class="op-na">' . esc_html( sprintf( __( 'Not applicable: %s', 'condoclock' ), $na[ $key ]['reason'] ) ) . '</div></section>';
+					$html .= '<section class="op-sec"><h3>' . esc_html( $cat['name'] ) . '</h3><div class="op-na">' . esc_html( sprintf( __( 'Not applicable: %s', 'facilo-condoclock' ), $na[ $key ]['reason'] ) ) . '</div></section>';
 				}
 				continue;
 			}
@@ -173,9 +173,9 @@ class Blocks {
 			$html .= '</section>';
 		}
 		if ( ! $any ) {
-			$html .= '<p class="op-empty">' . esc_html__( 'The board hasn\'t posted any records yet.', 'condoclock' ) . '</p>';
+			$html .= '<p class="op-empty">' . esc_html__( 'The board hasn\'t posted any records yet.', 'facilo-condoclock' ) . '</p>';
 		}
-		$html .= '<p class="op-empty op-none" hidden>' . esc_html__( 'No records match your search.', 'condoclock' ) . '</p>';
+		$html .= '<p class="op-empty op-none" hidden>' . esc_html__( 'No records match your search.', 'facilo-condoclock' ) . '</p>';
 		$html .= '</div>' . $side . '</div></div>';
 		return $html;
 	}
@@ -188,26 +188,26 @@ class Blocks {
 	 */
 	private static function file_row( array $r ) {
 		/* translators: %s: date. */
-		$posted = sprintf( __( 'Posted %s', 'condoclock' ), condoclock_date( $r['posted'] ) );
+		$posted = sprintf( __( 'Posted %s', 'facilo-condoclock' ), condoclock_date( $r['posted'] ) );
 		if ( $r['file'] ) {
 			$meta = Files::type_label( $r['file'] ) . ' · ' . condoclock_size( $r['file']['size'] ) . ' · ' . $posted;
-			$link = '<a class="op-dl" href="' . esc_url( Files::url( $r['id'] ) ) . '">' . esc_html__( 'Download', 'condoclock' ) . '<span class="screen-reader-text"> ' . esc_html( $r['title'] ) . '</span></a>';
+			$link = '<a class="op-dl" href="' . esc_url( Files::url( $r['id'] ) ) . '">' . esc_html__( 'Download', 'facilo-condoclock' ) . '<span class="screen-reader-text"> ' . esc_html( $r['title'] ) . '</span></a>';
 		} else {
-			$meta = __( 'Recording', 'condoclock' ) . ' · ' . $posted;
-			$link = '<a class="op-dl" href="' . esc_url( $r['video'] ) . '" rel="noopener" target="_blank">' . esc_html__( 'Watch', 'condoclock' ) . '<span class="screen-reader-text"> ' . esc_html( $r['title'] ) . '</span></a>';
+			$meta = __( 'Recording', 'facilo-condoclock' ) . ' · ' . $posted;
+			$link = '<a class="op-dl" href="' . esc_url( $r['video'] ) . '" rel="noopener" target="_blank">' . esc_html__( 'Watch', 'facilo-condoclock' ) . '<span class="screen-reader-text"> ' . esc_html( $r['title'] ) . '</span></a>';
 		}
 		$html = '<div class="op-file" data-t="' . esc_attr( mb_strtolower( $r['title'] ) ) . '">' . wp_kses( condoclock_icon( 'file' ), condoclock_kses_svg() ) . '<div><b>' . esc_html( $r['title'] ) . '</b><small>' . esc_html( $meta ) . '</small>';
 		if ( $r['file'] && $r['video'] ) {
-			$html .= '<small><a href="' . esc_url( $r['video'] ) . '" rel="noopener" target="_blank">' . esc_html__( 'Watch the recording', 'condoclock' ) . '</a></small>';
+			$html .= '<small><a href="' . esc_url( $r['video'] ) . '" rel="noopener" target="_blank">' . esc_html__( 'Watch the recording', 'facilo-condoclock' ) . '</a></small>';
 		}
 		if ( $r['note'] ) {
 			$html .= '<p>' . esc_html( $r['note'] ) . '</p>';
 		}
 		if ( $r['versions'] ) {
-			$html .= '<details class="op-ev"><summary>' . esc_html__( 'Earlier versions', 'condoclock' ) . '</summary><ul>';
+			$html .= '<details class="op-ev"><summary>' . esc_html__( 'Earlier versions', 'facilo-condoclock' ) . '</summary><ul>';
 			foreach ( array_reverse( $r['versions'], true ) as $i => $v ) {
 				/* translators: %s: date. */
-				$label = $v['posted'] ? sprintf( __( 'Posted %s', 'condoclock' ), condoclock_date( $v['posted'] ) ) : $v['file']['name'];
+				$label = $v['posted'] ? sprintf( __( 'Posted %s', 'facilo-condoclock' ), condoclock_date( $v['posted'] ) ) : $v['file']['name'];
 				$html .= '<li><a href="' . esc_url( Files::url( $r['id'], (string) $i ) ) . '">' . esc_html( $label ) . '</a></li>';
 			}
 			$html .= '</ul></details>';
@@ -225,12 +225,12 @@ class Blocks {
 		$html = '';
 		if ( $next ) {
 			$s     = condoclock_settings();
-			$html .= '<div class="op-card"><h4>' . esc_html__( 'Upcoming meetings', 'condoclock' ) . '</h4>';
+			$html .= '<div class="op-card"><h4>' . esc_html__( 'Upcoming meetings', 'facilo-condoclock' ) . '</h4>';
 			foreach ( $next as $m ) {
 				$html .= '<div class="op-m"><b>' . esc_html( $m['title'] ) . '</b>' . esc_html( self::when( $m['ts'] ) ) . self::countdown( $m ) . '</div>';
 			}
 			if ( ! empty( $s['pages']['notices'] ) ) {
-				$html .= '<a href="' . esc_url( get_permalink( $s['pages']['notices'] ) ) . '">' . esc_html__( 'All notices', 'condoclock' ) . '</a>';
+				$html .= '<a href="' . esc_url( get_permalink( $s['pages']['notices'] ) ) . '">' . esc_html__( 'All notices', 'facilo-condoclock' ) . '</a>';
 			}
 			$html .= '</div>';
 		}
@@ -250,7 +250,7 @@ class Blocks {
 	 */
 	public static function when( $ts ) {
 		/* translators: 1: date, 2: time. */
-		return sprintf( __( '%1$s at %2$s', 'condoclock' ), wp_date( _x( 'D j M Y', 'meeting date', 'condoclock' ), $ts ), wp_date( get_option( 'time_format', 'g:i a' ), $ts ) );
+		return sprintf( __( '%1$s at %2$s', 'facilo-condoclock' ), wp_date( _x( 'D j M Y', 'meeting date', 'facilo-condoclock' ), $ts ), wp_date( get_option( 'time_format', 'g:i a' ), $ts ) );
 	}
 
 	/**
@@ -277,13 +277,13 @@ class Blocks {
 	 */
 	public static function notices() {
 		$class = self::assets();
-		$html  = '<div class="' . esc_attr( $class ) . '">' . self::heading( __( 'Notices', 'condoclock' ) );
+		$html  = '<div class="' . esc_attr( $class ) . '">' . self::heading( __( 'Notices', 'facilo-condoclock' ) );
 		if ( ! Files::notices_public() && ! current_user_can( 'condoclock_view_records' ) ) {
-			return $html . self::gate( __( 'Log in to see meeting notices.', 'condoclock' ) ) . '</div>';
+			return $html . self::gate( __( 'Log in to see meeting notices.', 'facilo-condoclock' ) ) . '</div>';
 		}
 		$up = Notices::query( 'upcoming' );
 		if ( ! $up ) {
-			$html .= '<p class="op-empty">' . esc_html__( 'No meetings scheduled right now.', 'condoclock' ) . '</p>';
+			$html .= '<p class="op-empty">' . esc_html__( 'No meetings scheduled right now.', 'facilo-condoclock' ) . '</p>';
 		} else {
 			$html .= '<div class="op-ns">';
 			foreach ( $up as $m ) {
@@ -293,7 +293,7 @@ class Blocks {
 				}
 				$html .= '</p>';
 				if ( $m['video'] ) {
-					$html .= '<a href="' . esc_url( $m['video'] ) . '" rel="noopener" target="_blank">' . esc_html__( 'Join online', 'condoclock' ) . wp_kses( condoclock_icon( 'go' ), condoclock_kses_svg() ) . '</a>';
+					$html .= '<a href="' . esc_url( $m['video'] ) . '" rel="noopener" target="_blank">' . esc_html__( 'Join online', 'facilo-condoclock' ) . wp_kses( condoclock_icon( 'go' ), condoclock_kses_svg() ) . '</a>';
 				}
 				$html .= self::doc_links( $m, 'a' ) . '</article>';
 			}
@@ -301,7 +301,7 @@ class Blocks {
 		}
 		$past = array_slice( Notices::query( 'past' ), 0, 20 );
 		if ( $past ) {
-			$html .= '<h3 class="op-past">' . esc_html__( 'Past notices', 'condoclock' ) . '</h3>';
+			$html .= '<h3 class="op-past">' . esc_html__( 'Past notices', 'facilo-condoclock' ) . '</h3>';
 			foreach ( $past as $m ) {
 				$html .= '<div class="op-pi"><b>' . esc_html( $m['title'] ) . '</b> · ' . esc_html( self::when( $m['ts'] ) ) . self::doc_links( $m, 'small' ) . '</div>';
 			}
@@ -318,9 +318,9 @@ class Blocks {
 	 */
 	private static function doc_links( array $m, $style ) {
 		$labels = array(
-			'notice' => __( 'Notice', 'condoclock' ),
-			'agenda' => __( 'Agenda', 'condoclock' ),
-			'vote'   => __( 'Documents to be voted on', 'condoclock' ),
+			'notice' => __( 'Notice', 'facilo-condoclock' ),
+			'agenda' => __( 'Agenda', 'facilo-condoclock' ),
+			'vote'   => __( 'Documents to be voted on', 'facilo-condoclock' ),
 		);
 		$html   = '';
 		foreach ( $labels as $slot => $label ) {

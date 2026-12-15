@@ -75,7 +75,7 @@ function condoclock_date( $time ) {
 		$time = strtotime( $time . ' UTC' );
 	}
 	/* translators: date format for posted dates, see https://www.php.net/manual/datetime.format.php */
-	return wp_date( _x( 'j M Y', 'short date', 'condoclock' ), (int) $time );
+	return wp_date( _x( 'j M Y', 'short date', 'facilo-condoclock' ), (int) $time );
 }
 
 /**
@@ -86,7 +86,7 @@ function condoclock_date( $time ) {
  */
 function condoclock_datetime( $time ) {
 	/* translators: date and time format for deadlines, see https://www.php.net/manual/datetime.format.php */
-	return wp_date( _x( 'D j M Y, g:i a', 'date and time', 'condoclock' ), (int) $time );
+	return wp_date( _x( 'D j M Y, g:i a', 'date and time', 'facilo-condoclock' ), (int) $time );
 }
 
 /**

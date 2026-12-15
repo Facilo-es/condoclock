@@ -1,4 +1,4 @@
-# CondoClock – Condo & HOA Records and Meeting Notices
+# Facilo CondoClock – Condo & HOA Records and Meeting Notices
 
 **More info:** https://facilo.es/proyectos/condoclock/
 
@@ -34,9 +34,11 @@ Free, with no trial and nothing locked. It makes no requests to outside servers:
 
 ## Download and install
 
-1. Download **[condoclock.zip](https://github.com/Facilo-es/condoclock/releases/latest/download/condoclock.zip)** (latest version).
+1. Download **[facilo-condoclock.zip](https://github.com/Facilo-es/condoclock/releases/latest/download/facilo-condoclock.zip)** (latest version).
 2. In WordPress, go to **Plugins → Add New → Upload Plugin**, choose the zip and activate it.
 3. Open **CondoClock**, pick condominium or HOA, enter your number of units or parcels, and drag the documents you already have onto their row.
+
+**Already on 1.0.0?** The plugin's folder is now `facilo-condoclock`. Deactivate the old CondoClock, upload the new zip and activate Facilo CondoClock. Before you delete the old entry, check that **Delete all data when uninstalled** is unticked in the settings, then delete it. Your records, owners, notices and settings stay as they are, and CondoClock Pro keeps working with either folder.
 
 ## CondoClock Pro: every deadline on time
 

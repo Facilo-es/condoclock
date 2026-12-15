@@ -40,7 +40,7 @@ class Owners {
 	public static function roles() {
 		add_role(
 			'condoclock_board',
-			__( 'Board member (CondoClock)', 'condoclock' ),
+			__( 'Board member (CondoClock)', 'facilo-condoclock' ),
 			array(
 				'read'                    => true,
 				'upload_files'            => true,
@@ -50,7 +50,7 @@ class Owners {
 		);
 		add_role(
 			'condoclock_owner',
-			__( 'Owner (CondoClock)', 'condoclock' ),
+			__( 'Owner (CondoClock)', 'facilo-condoclock' ),
 			array(
 				'read'                    => true,
 				'condoclock_view_records' => true,
@@ -116,15 +116,15 @@ class Owners {
 		$name  = trim( sanitize_text_field( $name ) );
 		$unit  = trim( sanitize_text_field( $unit ) );
 		if ( ! is_email( $email ) ) {
-			return new \WP_Error( 'condoclock_email', __( 'Enter a valid email address.', 'condoclock' ) );
+			return new \WP_Error( 'condoclock_email', __( 'Enter a valid email address.', 'facilo-condoclock' ) );
 		}
 		if ( '' === $name ) {
-			return new \WP_Error( 'condoclock_name', __( 'Enter the owner\'s name.', 'condoclock' ) );
+			return new \WP_Error( 'condoclock_name', __( 'Enter the owner\'s name.', 'facilo-condoclock' ) );
 		}
 		$existing = get_user_by( 'email', $email );
 		if ( $existing ) {
 			if ( $existing->has_cap( 'condoclock_view_records' ) ) {
-				return new \WP_Error( 'condoclock_exists', __( 'This email already has access.', 'condoclock' ) );
+				return new \WP_Error( 'condoclock_exists', __( 'This email already has access.', 'facilo-condoclock' ) );
 			}
 			$existing->add_role( 'condoclock_owner' );
 			update_user_meta( $existing->ID, 'condoclock_unit', $unit );
@@ -201,9 +201,9 @@ class Owners {
 		$link    = network_site_url( 'wp-login.php?action=rp&key=' . $key . '&login=' . rawurlencode( $user->user_login ), 'login' );
 		$records = ! empty( $s['pages']['records'] ) ? get_permalink( $s['pages']['records'] ) : home_url( '/' );
 		/* translators: %s: association name. */
-		$subject = sprintf( __( 'Your login for %s owners\' records', 'condoclock' ), $assoc );
+		$subject = sprintf( __( 'Your login for %s owners\' records', 'facilo-condoclock' ), $assoc );
 		/* translators: 1: owner's name, 2: association name, 3: set-password link, 4: records page address. */
-		$body = sprintf( __( 'Hello %1$s, your request for access to the owners\' records of %2$s was approved. Set your password here: %3$s. After that, you\'ll find every record at %4$s.', 'condoclock' ), $user->display_name, $assoc, $link, $records );
+		$body = sprintf( __( 'Hello %1$s, your request for access to the owners\' records of %2$s was approved. Set your password here: %3$s. After that, you\'ll find every record at %4$s.', 'facilo-condoclock' ), $user->display_name, $assoc, $link, $records );
 		update_user_meta( $id, 'condoclock_invited', time() );
 		return wp_mail( $user->user_email, wp_specialchars_decode( $subject, ENT_QUOTES ), $body );
 	}
@@ -258,7 +258,7 @@ class Owners {
 	 */
 	public static function handle_add() {
 		if ( ! condoclock_can_manage() ) {
-			wp_die( esc_html__( 'You don\'t have permission to manage owners.', 'condoclock' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You don\'t have permission to manage owners.', 'facilo-condoclock' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( 'condoclock_add_owner' );
 		$name  = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
@@ -281,7 +281,7 @@ class Owners {
 	 */
 	public static function handle_action() {
 		if ( ! condoclock_can_manage() ) {
-			wp_die( esc_html__( 'You don\'t have permission to manage owners.', 'condoclock' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You don\'t have permission to manage owners.', 'facilo-condoclock' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( 'condoclock_owner' );
 		$id   = isset( $_POST['user'] ) ? absint( $_POST['user'] ) : 0;
@@ -294,7 +294,7 @@ class Owners {
 				self::employee( $u->ID, true );
 				$args['cc_msg'] = 'employee';
 			} else {
-				set_transient( 'condoclock_errors_' . get_current_user_id(), array( __( 'No user has that username or email. Add them in Users first.', 'condoclock' ) ), 300 );
+				set_transient( 'condoclock_errors_' . get_current_user_id(), array( __( 'No user has that username or email. Add them in Users first.', 'facilo-condoclock' ) ), 300 );
 				$args['cc_err'] = 1;
 			}
 		} elseif ( $id && get_current_user_id() !== $id ) {

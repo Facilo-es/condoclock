@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       CondoClock – Condo & HOA Records and Meeting Notices
+ * Plugin Name:       Facilo CondoClock
  * Plugin URI:        https://facilo.es/
  * Description:       Owners-only records for Florida condos and HOAs: every record in its place, dated, with meeting notices on the front page.
  * Version:           1.0.0
@@ -10,7 +10,7 @@
  * Author URI:        https://facilo.es/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       condoclock
+ * Text Domain:       facilo-condoclock
  * Domain Path:       /languages
  *
  * @package CondoClock
@@ -66,12 +66,12 @@ add_action(
  */
 function condoclock_load_bundled_translations() {
 	$locale = determine_locale();
-	$pack   = WP_LANG_DIR . '/plugins/condoclock-' . $locale . '.mo';
+	$pack   = WP_LANG_DIR . '/plugins/facilo-condoclock-' . $locale . '.mo';
 	if ( file_exists( $pack ) || file_exists( substr( $pack, 0, -3 ) . '.l10n.php' ) ) {
 		return;
 	}
-	$file = CONDOCLOCK_DIR . 'languages/condoclock-' . $locale . '.mo';
+	$file = CONDOCLOCK_DIR . 'languages/facilo-condoclock-' . $locale . '.mo';
 	if ( is_readable( $file ) ) {
-		load_textdomain( 'condoclock', $file, $locale );
+		load_textdomain( 'facilo-condoclock', $file, $locale );
 	}
 }

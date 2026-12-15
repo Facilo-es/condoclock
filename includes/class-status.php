@@ -96,7 +96,7 @@ class Status {
 	 */
 	public static function handle_selftest() {
 		if ( ! condoclock_can_manage() ) {
-			wp_die( esc_html__( 'You are not allowed to do this.', 'condoclock' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to do this.', 'facilo-condoclock' ), 403 );
 		}
 		check_admin_referer( 'condoclock_selftest' );
 		Files::self_test();
@@ -114,8 +114,8 @@ class Status {
 		if ( ! is_array( $t ) || 'exposed' !== $t['result'] ) {
 			return '';
 		}
-		$html  = '<div class="ccb-note bad" role="alert">' . condoclock_icon( 'alert' ) . '<div><p><b>' . esc_html__( 'Your server shows private files to anyone with the link', 'condoclock' ) . '</b></p>';
-		$html .= '<p>' . esc_html__( 'Your host ignores the protection file CondoClock puts in the folder, which is common on nginx. Ask your host to add this rule to the site\'s nginx settings, then run the test again:', 'condoclock' ) . '</p>';
+		$html  = '<div class="ccb-note bad" role="alert">' . condoclock_icon( 'alert' ) . '<div><p><b>' . esc_html__( 'Your server shows private files to anyone with the link', 'facilo-condoclock' ) . '</b></p>';
+		$html .= '<p>' . esc_html__( 'Your host ignores the protection file CondoClock puts in the folder, which is common on nginx. Ask your host to add this rule to the site\'s nginx settings, then run the test again:', 'facilo-condoclock' ) . '</p>';
 		$html .= '<pre class="ccb-code">' . esc_html( Files::nginx_rule() ) . '</pre></div></div>';
 		return $html;
 	}
@@ -125,7 +125,7 @@ class Status {
 	 */
 	public static function render() {
 		global $wp_version;
-		Admin::head( __( 'Status', 'condoclock' ), esc_html__( 'Checks that keep owners\' records private and on time.', 'condoclock' ) );
+		Admin::head( __( 'Status', 'facilo-condoclock' ), esc_html__( 'Checks that keep owners\' records private and on time.', 'facilo-condoclock' ) );
 		echo '<div class="ccb-wrap">';
 		echo wp_kses( self::exposed_banner(), Admin::kses() );
 
@@ -133,29 +133,29 @@ class Status {
 		$rows = array();
 
 		if ( ! is_array( $t ) ) {
-			$rows[] = array( 'dash', __( 'Private files', 'condoclock' ), __( 'Not tested yet.', 'condoclock' ) );
+			$rows[] = array( 'dash', __( 'Private files', 'facilo-condoclock' ), __( 'Not tested yet.', 'facilo-condoclock' ) );
 		} elseif ( 'protected' === $t['result'] ) {
 			/* translators: %s: date and time of the test. */
-			$rows[] = array( 'check', __( 'Private files', 'condoclock' ), sprintf( __( 'Protected. A visitor without a login gets "not allowed". Tested %s.', 'condoclock' ), condoclock_datetime( $t['time'] ) ) );
+			$rows[] = array( 'check', __( 'Private files', 'facilo-condoclock' ), sprintf( __( 'Protected. A visitor without a login gets "not allowed". Tested %s.', 'facilo-condoclock' ), condoclock_datetime( $t['time'] ) ) );
 		} elseif ( 'exposed' === $t['result'] ) {
-			$rows[] = array( 'alert', __( 'Private files', 'condoclock' ), __( 'Open to anyone with the link. See the steps above.', 'condoclock' ) );
+			$rows[] = array( 'alert', __( 'Private files', 'facilo-condoclock' ), __( 'Open to anyone with the link. See the steps above.', 'facilo-condoclock' ) );
 		} else {
 			/* translators: %d: HTTP status code, 0 when the site could not reach itself. */
-			$rows[] = array( 'dash', __( 'Private files', 'condoclock' ), sprintf( __( 'The site could not test itself (answer %d). Files are still only sent to logged-in owners through CondoClock.', 'condoclock' ), (int) $t['code'] ) );
+			$rows[] = array( 'dash', __( 'Private files', 'facilo-condoclock' ), sprintf( __( 'The site could not test itself (answer %d). Files are still only sent to logged-in owners through CondoClock.', 'facilo-condoclock' ), (int) $t['code'] ) );
 		}
 
 		/* translators: %s: date of the rule table. */
-		$rows[] = array( 'cal', __( 'Florida rules', 'condoclock' ), sprintf( __( 'Rules as of %s', 'condoclock' ), Rules::as_of() ) );
+		$rows[] = array( 'cal', __( 'Florida rules', 'facilo-condoclock' ), sprintf( __( 'Rules as of %s', 'facilo-condoclock' ), Rules::as_of() ) );
 		/* translators: 1: CondoClock version, 2: WordPress version, 3: PHP version. */
-		$rows[] = array( 'file', __( 'Versions', 'condoclock' ), sprintf( __( 'CondoClock %1$s · WordPress %2$s · PHP %3$s', 'condoclock' ), CONDOCLOCK_VERSION, $wp_version, PHP_VERSION ) );
+		$rows[] = array( 'file', __( 'Versions', 'facilo-condoclock' ), sprintf( __( 'CondoClock %1$s · WordPress %2$s · PHP %3$s', 'facilo-condoclock' ), CONDOCLOCK_VERSION, $wp_version, PHP_VERSION ) );
 
 		$cron = self::cron_state();
 		if ( 'ok' === $cron ) {
 			$next = wp_next_scheduled( 'condoclock_daily' );
 			/* translators: %s: date and time of the next run. */
-			$rows[] = array( 'check', __( 'Daily check', 'condoclock' ), $next ? sprintf( __( 'Working. Next run %s.', 'condoclock' ), condoclock_datetime( $next ) ) : __( 'Working.', 'condoclock' ) );
+			$rows[] = array( 'check', __( 'Daily check', 'facilo-condoclock' ), $next ? sprintf( __( 'Working. Next run %s.', 'facilo-condoclock' ), condoclock_datetime( $next ) ) : __( 'Working.', 'facilo-condoclock' ) );
 		} else {
-			$rows[] = array( 'alert', __( 'Daily check', 'condoclock' ), 'disabled' === $cron ? __( 'WordPress\'s scheduled tasks are switched off on this site. Ask your host to add this line to the server\'s cron:', 'condoclock' ) : __( 'The daily check is running late, usually because the site gets few visits. Ask your host to add this line to the server\'s cron:', 'condoclock' ), self::cron_line() );
+			$rows[] = array( 'alert', __( 'Daily check', 'facilo-condoclock' ), 'disabled' === $cron ? __( 'WordPress\'s scheduled tasks are switched off on this site. Ask your host to add this line to the server\'s cron:', 'facilo-condoclock' ) : __( 'The daily check is running late, usually because the site gets few visits. Ask your host to add this line to the server\'s cron:', 'facilo-condoclock' ), self::cron_line() );
 		}
 
 		echo '<section class="ccb-card ccs-list"><ul>';
@@ -169,7 +169,7 @@ class Status {
 		echo '</ul>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( 'condoclock_selftest' );
-		echo '<input type="hidden" name="action" value="condoclock_selftest"><button class="ccb-btn ghost">' . esc_html__( 'Test file protection again', 'condoclock' ) . '</button></form></section>';
+		echo '<input type="hidden" name="action" value="condoclock_selftest"><button class="ccb-btn ghost">' . esc_html__( 'Test file protection again', 'facilo-condoclock' ) . '</button></form></section>';
 		echo '</div>';
 		Admin::foot();
 	}

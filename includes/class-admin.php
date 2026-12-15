@@ -44,24 +44,24 @@ class Admin {
 	public static function menu() {
 		$cap  = current_user_can( 'condoclock_manage' ) ? 'condoclock_manage' : 'manage_options';
 		$icon = 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="#a7aaad" d="M10 1a9 9 0 100 18 9 9 0 000-18zm4.2 6.6l-5 5.4a1 1 0 01-1.5 0L5.8 11a1 1 0 011.5-1.4l1.2 1.3 4.3-4.6a1 1 0 011.4 1.3z"/></svg>' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- menu icon data URI.
-		$hook = add_menu_page( __( 'Records', 'condoclock' ), 'CondoClock', $cap, 'condoclock', array( __CLASS__, 'render_records' ), $icon, 26 );
+		$hook = add_menu_page( __( 'Records', 'facilo-condoclock' ), 'CondoClock', $cap, 'condoclock', array( __CLASS__, 'render_records' ), $icon, 26 );
 		add_action( 'load-' . $hook, array( __CLASS__, 'need_setup' ) );
-		add_submenu_page( 'condoclock', __( 'Records', 'condoclock' ), __( 'Records', 'condoclock' ), $cap, 'condoclock', array( __CLASS__, 'render_records' ) );
-		add_submenu_page( 'condoclock', __( 'Notices', 'condoclock' ), __( 'Notices', 'condoclock' ), $cap, 'condoclock-notices', array( __CLASS__, 'render_notices' ) );
-		add_submenu_page( 'condoclock', __( 'Owners', 'condoclock' ), __( 'Owners', 'condoclock' ), $cap, 'condoclock-owners', array( __CLASS__, 'render_owners' ) );
+		add_submenu_page( 'condoclock', __( 'Records', 'facilo-condoclock' ), __( 'Records', 'facilo-condoclock' ), $cap, 'condoclock', array( __CLASS__, 'render_records' ) );
+		add_submenu_page( 'condoclock', __( 'Notices', 'facilo-condoclock' ), __( 'Notices', 'facilo-condoclock' ), $cap, 'condoclock-notices', array( __CLASS__, 'render_notices' ) );
+		add_submenu_page( 'condoclock', __( 'Owners', 'facilo-condoclock' ), __( 'Owners', 'facilo-condoclock' ), $cap, 'condoclock-owners', array( __CLASS__, 'render_owners' ) );
 		/**
 		 * Lets CondoClock Pro add its screens (Meetings, History) to the menu.
 		 *
 		 * @param string $cap Capability for the screens.
 		 */
 		do_action( 'condoclock_admin_menu', $cap );
-		add_submenu_page( 'condoclock', __( 'Settings', 'condoclock' ), __( 'Settings', 'condoclock' ), $cap, 'condoclock-settings', array( __CLASS__, 'render_settings' ) );
-		add_submenu_page( 'condoclock', __( 'Status', 'condoclock' ), __( 'Status', 'condoclock' ), $cap, 'condoclock-status', array( 'CondoClock\\Status', 'render' ) );
-		add_submenu_page( 'condoclock', __( 'Help', 'condoclock' ), __( 'Help', 'condoclock' ), $cap, 'condoclock-help', array( __CLASS__, 'render_help' ) );
+		add_submenu_page( 'condoclock', __( 'Settings', 'facilo-condoclock' ), __( 'Settings', 'facilo-condoclock' ), $cap, 'condoclock-settings', array( __CLASS__, 'render_settings' ) );
+		add_submenu_page( 'condoclock', __( 'Status', 'facilo-condoclock' ), __( 'Status', 'facilo-condoclock' ), $cap, 'condoclock-status', array( 'CondoClock\\Status', 'render' ) );
+		add_submenu_page( 'condoclock', __( 'Help', 'facilo-condoclock' ), __( 'Help', 'facilo-condoclock' ), $cap, 'condoclock-help', array( __CLASS__, 'render_help' ) );
 		if ( ! condoclock_is_pro() ) {
-			add_submenu_page( 'condoclock', __( 'Get Pro', 'condoclock' ), __( 'Get Pro', 'condoclock' ), $cap, 'condoclock-pro', array( __CLASS__, 'render_pro' ) );
+			add_submenu_page( 'condoclock', __( 'Get Pro', 'facilo-condoclock' ), __( 'Get Pro', 'facilo-condoclock' ), $cap, 'condoclock-pro', array( __CLASS__, 'render_pro' ) );
 		}
-		add_submenu_page( 'condoclock', __( 'Set up CondoClock', 'condoclock' ), __( 'Set up', 'condoclock' ), $cap, 'condoclock-setup', array( 'CondoClock\\Setup', 'render' ) );
+		add_submenu_page( 'condoclock', __( 'Set up CondoClock', 'facilo-condoclock' ), __( 'Set up', 'facilo-condoclock' ), $cap, 'condoclock-setup', array( 'CondoClock\\Setup', 'render' ) );
 		add_action( 'admin_head', array( __CLASS__, 'hide_setup' ) );
 	}
 
@@ -124,8 +124,8 @@ class Admin {
 		array_unshift(
 			$links,
 			empty( $s['setup_done'] )
-				? '<a href="' . esc_url( Setup::url( 1 ) ) . '">' . esc_html__( 'Set up', 'condoclock' ) . '</a>'
-				: '<a href="' . esc_url( admin_url( 'admin.php?page=condoclock' ) ) . '">' . esc_html__( 'Records', 'condoclock' ) . '</a>'
+				? '<a href="' . esc_url( Setup::url( 1 ) ) . '">' . esc_html__( 'Set up', 'facilo-condoclock' ) . '</a>'
+				: '<a href="' . esc_url( admin_url( 'admin.php?page=condoclock' ) ) . '">' . esc_html__( 'Records', 'facilo-condoclock' ) . '</a>'
 		);
 		return $links;
 	}
@@ -141,9 +141,9 @@ class Admin {
 		if ( is_array( $t ) && 'exposed' === $t['result'] ) {
 			printf(
 				'<div class="notice notice-error"><p><b>%1$s</b> <a href="%2$s">%3$s</a></p></div>',
-				esc_html__( 'CondoClock: your server shows private files to anyone with the link.', 'condoclock' ),
+				esc_html__( 'CondoClock: your server shows private files to anyone with the link.', 'facilo-condoclock' ),
 				esc_url( admin_url( 'admin.php?page=condoclock-status' ) ),
-				esc_html__( 'See how to fix it', 'condoclock' )
+				esc_html__( 'See how to fix it', 'facilo-condoclock' )
 			);
 		}
 		$warn = Setup::title_warning();
@@ -206,7 +206,7 @@ class Admin {
 		echo '<svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#2F5BEA"/><path d="M7 13.5l4 4 8-9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 		echo esc_html( 'CondoClock · ' . $assoc ) . '</div>';
 		if ( $back ) {
-			echo '<a class="ccb-back" href="' . esc_url( $back ) . '">&larr; ' . esc_html__( 'All records', 'condoclock' ) . '</a>';
+			echo '<a class="ccb-back" href="' . esc_url( $back ) . '">&larr; ' . esc_html__( 'All records', 'facilo-condoclock' ) . '</a>';
 		}
 		echo '<h2 class="ccb-title" aria-hidden="true">' . esc_html( $title ) . '</h2>';
 		if ( $sub_html ) {
@@ -231,9 +231,9 @@ class Admin {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading the screen name.
 		$page  = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
 		$items = array(
-			'condoclock'         => __( 'Records', 'condoclock' ),
-			'condoclock-notices' => __( 'Notices', 'condoclock' ),
-			'condoclock-owners'  => __( 'Owners', 'condoclock' ),
+			'condoclock'         => __( 'Records', 'facilo-condoclock' ),
+			'condoclock-notices' => __( 'Notices', 'facilo-condoclock' ),
+			'condoclock-owners'  => __( 'Owners', 'facilo-condoclock' ),
 		);
 		/**
 		 * Screens in the header tabs. CondoClock Pro adds Meetings and History.
@@ -244,15 +244,15 @@ class Admin {
 		$items = array_merge(
 			$items,
 			array(
-				'condoclock-settings' => __( 'Settings', 'condoclock' ),
-				'condoclock-status'   => __( 'Status', 'condoclock' ),
-				'condoclock-help'     => __( 'Help', 'condoclock' ),
+				'condoclock-settings' => __( 'Settings', 'facilo-condoclock' ),
+				'condoclock-status'   => __( 'Status', 'facilo-condoclock' ),
+				'condoclock-help'     => __( 'Help', 'facilo-condoclock' ),
 			)
 		);
 		if ( 'condoclock-setup' === $page ) {
 			return;
 		}
-		echo '<nav class="ccb-nav" aria-label="' . esc_attr__( 'CondoClock screens', 'condoclock' ) . '">';
+		echo '<nav class="ccb-nav" aria-label="' . esc_attr__( 'CondoClock screens', 'facilo-condoclock' ) . '">';
 		foreach ( $items as $slug => $label ) {
 			$on = $slug === $page;
 			printf( '<a href="%1$s"%2$s>%3$s</a>', esc_url( admin_url( 'admin.php?page=' . $slug ) ), $on ? ' class="on" aria-current="page"' : '', esc_html( $label ) );
@@ -271,26 +271,26 @@ class Admin {
 		// phpcs:enable
 		$texts = array(
 			/* translators: %d: number of records. */
-			'posted'         => sprintf( _n( '%d record posted. Owners can see it now.', '%d records posted. Owners can see them now.', $n, 'condoclock' ), $n ),
-			'saved'          => __( 'Saved. Owners won\'t see it until you post it.', 'condoclock' ),
-			'replaced'       => __( 'File replaced. Owners see the new one, and the old one under "Earlier versions".', 'condoclock' ),
-			'withdraw'       => __( 'Withdrawn. Owners no longer see it.', 'condoclock' ),
-			'archive'        => __( 'Moved to the archive. Owners no longer see it.', 'condoclock' ),
-			'deleted'        => __( 'Deleted.', 'condoclock' ),
-			'na'             => __( 'Marked not applicable.', 'condoclock' ),
-			'na_cleared'     => __( 'This category counts again.', 'condoclock' ),
-			'owner_added'    => __( 'Owner added. They\'ll get an email to set their password.', 'condoclock' ),
-			'employee'       => __( 'Done. That user can now see the owners\' records.', 'condoclock' ),
-			'removed'        => __( 'Access removed. The user account stays.', 'condoclock' ),
-			'resent'         => __( 'Login email sent again.', 'condoclock' ),
-			'notice_saved'   => __( 'Notice saved.', 'condoclock' ),
-			'notice_deleted' => __( 'Notice deleted.', 'condoclock' ),
-			'settings'       => __( 'Settings saved.', 'condoclock' ),
+			'posted'         => sprintf( _n( '%d record posted. Owners can see it now.', '%d records posted. Owners can see them now.', $n, 'facilo-condoclock' ), $n ),
+			'saved'          => __( 'Saved. Owners won\'t see it until you post it.', 'facilo-condoclock' ),
+			'replaced'       => __( 'File replaced. Owners see the new one, and the old one under "Earlier versions".', 'facilo-condoclock' ),
+			'withdraw'       => __( 'Withdrawn. Owners no longer see it.', 'facilo-condoclock' ),
+			'archive'        => __( 'Moved to the archive. Owners no longer see it.', 'facilo-condoclock' ),
+			'deleted'        => __( 'Deleted.', 'facilo-condoclock' ),
+			'na'             => __( 'Marked not applicable.', 'facilo-condoclock' ),
+			'na_cleared'     => __( 'This category counts again.', 'facilo-condoclock' ),
+			'owner_added'    => __( 'Owner added. They\'ll get an email to set their password.', 'facilo-condoclock' ),
+			'employee'       => __( 'Done. That user can now see the owners\' records.', 'facilo-condoclock' ),
+			'removed'        => __( 'Access removed. The user account stays.', 'facilo-condoclock' ),
+			'resent'         => __( 'Login email sent again.', 'facilo-condoclock' ),
+			'notice_saved'   => __( 'Notice saved.', 'facilo-condoclock' ),
+			'notice_deleted' => __( 'Notice deleted.', 'facilo-condoclock' ),
+			'settings'       => __( 'Settings saved.', 'facilo-condoclock' ),
 		);
 		$bad   = array(
-			'nofile'  => __( 'Add a file or a recording link first.', 'condoclock' ),
-			'confirm' => __( 'Type delete to confirm.', 'condoclock' ),
-			'reason'  => __( 'Give a reason of up to 200 characters.', 'condoclock' ),
+			'nofile'  => __( 'Add a file or a recording link first.', 'facilo-condoclock' ),
+			'confirm' => __( 'Type delete to confirm.', 'facilo-condoclock' ),
+			'reason'  => __( 'Give a reason of up to 200 characters.', 'facilo-condoclock' ),
 		);
 		$list  = array();
 		if ( $err ) {
@@ -336,11 +336,11 @@ class Admin {
 	public static function sub_line() {
 		$s     = condoclock_settings();
 		$total = count( Rules::categories() );
-		$kind  = 'hoa' === $s['mode'] ? __( 'HOA', 'condoclock' ) : __( 'Condominium', 'condoclock' );
+		$kind  = 'hoa' === $s['mode'] ? __( 'HOA', 'facilo-condoclock' ) : __( 'Condominium', 'facilo-condoclock' );
 		/* translators: %d: number of units. */
-		$size = 'hoa' === $s['mode'] ? sprintf( _n( '%d parcel', '%d parcels', (int) $s['count'], 'condoclock' ), (int) $s['count'] ) : sprintf( _n( '%d unit', '%d units', (int) $s['count'], 'condoclock' ), (int) $s['count'] );
+		$size = 'hoa' === $s['mode'] ? sprintf( _n( '%d parcel', '%d parcels', (int) $s['count'], 'facilo-condoclock' ), (int) $s['count'] ) : sprintf( _n( '%d unit', '%d units', (int) $s['count'], 'facilo-condoclock' ), (int) $s['count'] );
 		/* translators: 1: Condominium or HOA, 2: number of units, 3: number of record types, 4: statute reference, 5: rule table date. */
-		$fmt = __( '%1$s, <b>%2$s</b> · %3$d record types under %4$s · Rules as of %5$s', 'condoclock' );
+		$fmt = __( '%1$s, <b>%2$s</b> · %3$d record types under %4$s · Rules as of %5$s', 'facilo-condoclock' );
 		return sprintf( $fmt, esc_html( $kind ), esc_html( $size ), $total, '<span class="ccb-mono">' . esc_html( Rules::list_ref() ) . '</span>', esc_html( Rules::as_of() ) );
 	}
 
@@ -373,13 +373,13 @@ class Admin {
 		 */
 		$clocks = (array) apply_filters( 'condoclock_board_clocks', array() );
 
-		self::head( __( 'Records', 'condoclock' ), self::sub_line() );
+		self::head( __( 'Records', 'facilo-condoclock' ), self::sub_line() );
 		echo '<div class="ccb-wrap">';
 
 		// Progress.
 		echo '<section class="ccb-prog"><div class="ccb-count">' . (int) $sum['posted'] . '<span> / ' . (int) $sum['total'] . '</span><small>';
 		/* translators: 1: posted, 2: total, 3: not applicable, 4: missing. */
-		echo esc_html( sprintf( __( '%1$d of %2$d posted · %3$d not applicable · %4$d missing', 'condoclock' ), $sum['posted'], $sum['total'], $sum['na'], $sum['missing'] ) );
+		echo esc_html( sprintf( __( '%1$d of %2$d posted · %3$d not applicable · %4$d missing', 'facilo-condoclock' ), $sum['posted'], $sum['total'], $sum['na'], $sum['missing'] ) );
 		echo '</small></div><div><div class="ccb-bar" style="--n:' . (int) $sum['total'] . '">';
 		foreach ( $cats as $key => $c ) {
 			$state = $sum['rows'][ $key ];
@@ -397,11 +397,11 @@ class Admin {
 		}
 		echo '</div><div class="ccb-legend">';
 		$legend = array(
-			array( 'background:#17734A', __( 'Posted', 'condoclock' ) ),
-			array( 'background:#17734A;box-shadow:inset 0 -4px 0 #F4B731', __( 'Posted, more due soon', 'condoclock' ) ),
-			array( 'box-shadow:inset 0 0 0 2px #A3ACBB', __( 'Missing', 'condoclock' ) ),
-			array( 'box-shadow:inset 0 0 0 2px #B42318', __( 'Late', 'condoclock' ) ),
-			array( 'background:repeating-linear-gradient(135deg,#C5CBD6 0 2px,#E8EBF0 2px 5px)', __( 'Not applicable', 'condoclock' ) ),
+			array( 'background:#17734A', __( 'Posted', 'facilo-condoclock' ) ),
+			array( 'background:#17734A;box-shadow:inset 0 -4px 0 #F4B731', __( 'Posted, more due soon', 'facilo-condoclock' ) ),
+			array( 'box-shadow:inset 0 0 0 2px #A3ACBB', __( 'Missing', 'facilo-condoclock' ) ),
+			array( 'box-shadow:inset 0 0 0 2px #B42318', __( 'Late', 'facilo-condoclock' ) ),
+			array( 'background:repeating-linear-gradient(135deg,#C5CBD6 0 2px,#E8EBF0 2px 5px)', __( 'Not applicable', 'facilo-condoclock' ) ),
 		);
 		foreach ( $legend as $l ) {
 			echo '<span><i style="' . esc_attr( $l[0] ) . '"></i>' . esc_html( $l[1] ) . '</span>';
@@ -409,18 +409,18 @@ class Admin {
 		echo '</div></div></section>';
 
 		if ( 0 === $sum['posted'] && 0 === $sum['na'] ) {
-			echo '<p class="ccb-empty">' . esc_html__( 'Start with the documents you already have: the declaration, bylaws, articles and rules. Drag them onto their row.', 'condoclock' ) . '</p>';
+			echo '<p class="ccb-empty">' . esc_html__( 'Start with the documents you already have: the declaration, bylaws, articles and rules. Drag them onto their row.', 'facilo-condoclock' ) . '</p>';
 		}
 
 		// List.
 		echo '<div class="ccb-cols"><section class="ccb-list"><div class="ccb-tools"><label class="ccb-search">';
 		self::icon( 'find' );
-		echo '<span class="ccb-sr">' . esc_html__( 'Search records', 'condoclock' ) . '</span><input type="search" id="ccb-q" placeholder="' . esc_attr__( 'Search records', 'condoclock' ) . '"></label><span class="ccb-seg2">';
+		echo '<span class="ccb-sr">' . esc_html__( 'Search records', 'facilo-condoclock' ) . '</span><input type="search" id="ccb-q" placeholder="' . esc_attr__( 'Search records', 'facilo-condoclock' ) . '"></label><span class="ccb-seg2">';
 		$filters = array(
-			'all'     => array( __( 'All', 'condoclock' ), $sum['total'] ),
-			'missing' => array( __( 'Missing', 'condoclock' ), $sum['missing'] ),
-			'posted'  => array( __( 'Posted', 'condoclock' ), $sum['posted'] ),
-			'na'      => array( __( 'N/A', 'condoclock' ), $sum['na'] ),
+			'all'     => array( __( 'All', 'facilo-condoclock' ), $sum['total'] ),
+			'missing' => array( __( 'Missing', 'facilo-condoclock' ), $sum['missing'] ),
+			'posted'  => array( __( 'Posted', 'facilo-condoclock' ), $sum['posted'] ),
+			'na'      => array( __( 'N/A', 'facilo-condoclock' ), $sum['na'] ),
 		);
 		foreach ( $filters as $k => $f ) {
 			$url = admin_url( 'admin.php?page=condoclock' . ( 'all' === $k ? '' : '&show=' . $k ) );
@@ -454,9 +454,9 @@ class Admin {
 		 */
 		do_action( 'condoclock_board_side' );
 		if ( ! condoclock_is_pro() ) {
-			echo '<div class="ccb-card"><h2>' . esc_html__( 'What\'s due', 'condoclock' ) . ' <span class="ccb-pro">PRO</span></h2>';
-			echo '<p>' . esc_html__( 'See what\'s due before it\'s late, with a clock on every record.', 'condoclock' ) . '</p>';
-			echo '<a class="ccb-btn ghost block" href="' . esc_url( admin_url( 'admin.php?page=condoclock-pro' ) ) . '">' . esc_html__( 'See what Pro adds', 'condoclock' ) . '</a></div>';
+			echo '<div class="ccb-card"><h2>' . esc_html__( 'What\'s due', 'facilo-condoclock' ) . ' <span class="ccb-pro">PRO</span></h2>';
+			echo '<p>' . esc_html__( 'See what\'s due before it\'s late, with a clock on every record.', 'facilo-condoclock' ) . '</p>';
+			echo '<a class="ccb-btn ghost block" href="' . esc_url( admin_url( 'admin.php?page=condoclock-pro' ) ) . '">' . esc_html__( 'See what Pro adds', 'facilo-condoclock' ) . '</a></div>';
 		}
 		self::side_notices();
 		echo '</aside></div></div>';
@@ -485,16 +485,16 @@ class Admin {
 		if ( 'posted' === $state ) {
 			$n = (int) $sum['files'][ $key ];
 			/* translators: 1: date, 2: number of files. */
-			$meta = sprintf( _n( 'Last posted %1$s · %2$d file', 'Last posted %1$s · %2$d files', $n, 'condoclock' ), condoclock_date( $sum['latest'][ $key ] ), $n );
+			$meta = sprintf( _n( 'Last posted %1$s · %2$d file', 'Last posted %1$s · %2$d files', $n, 'facilo-condoclock' ), condoclock_date( $sum['latest'][ $key ] ), $n );
 		} elseif ( 'na' === $state ) {
 			$meta = $na[ $key ]['reason'];
 		} else {
-			$meta = __( 'Nothing posted yet', 'condoclock' );
+			$meta = __( 'Nothing posted yet', 'facilo-condoclock' );
 		}
-		$acts  = '<a href="' . esc_url( $url . '#cc-add' ) . '">' . esc_html__( 'Add files', 'condoclock' ) . '</a>';
-		$acts .= '<a href="' . esc_url( $url . '#cc-na' ) . '">' . esc_html__( 'Mark not applicable', 'condoclock' ) . '</a>';
+		$acts  = '<a href="' . esc_url( $url . '#cc-add' ) . '">' . esc_html__( 'Add files', 'facilo-condoclock' ) . '</a>';
+		$acts .= '<a href="' . esc_url( $url . '#cc-na' ) . '">' . esc_html__( 'Mark not applicable', 'facilo-condoclock' ) . '</a>';
 		if ( $records_page && 'posted' === $state ) {
-			$acts .= '<a href="' . esc_url( get_permalink( $records_page ) . '#cc-' . $key ) . '" target="_blank" rel="noopener">' . esc_html__( 'View', 'condoclock' ) . '</a>';
+			$acts .= '<a href="' . esc_url( get_permalink( $records_page ) . '#cc-' . $key ) . '" target="_blank" rel="noopener">' . esc_html__( 'View', 'facilo-condoclock' ) . '</a>';
 		}
 		$search = strtolower( $c['name'] . ' ' . $c['hint'] . ' ' . $c['short'] );
 		$html   = '<div class="ccb-row" data-t="' . esc_attr( $search ) . '"><span class="ccb-let">' . esc_html( $c['short'] ) . '</span>';
@@ -512,14 +512,14 @@ class Admin {
 	 */
 	public static function tag( $state, $text = '' ) {
 		$map = array(
-			'posted'    => array( 'check', __( 'Posted', 'condoclock' ) ),
-			'na'        => array( 'dash', __( 'Not applicable', 'condoclock' ) ),
-			'missing'   => array( 'empty', __( 'Missing', 'condoclock' ) ),
+			'posted'    => array( 'check', __( 'Posted', 'facilo-condoclock' ) ),
+			'na'        => array( 'dash', __( 'Not applicable', 'facilo-condoclock' ) ),
+			'missing'   => array( 'empty', __( 'Missing', 'facilo-condoclock' ) ),
 			'soon'      => array( 'clock', $text ),
 			'late'      => array( 'alert', $text ),
-			'draft'     => array( 'file', __( 'Not posted', 'condoclock' ) ),
-			'withdrawn' => array( 'dash', __( 'Withdrawn', 'condoclock' ) ),
-			'archived'  => array( 'lock', __( 'Archived', 'condoclock' ) ),
+			'draft'     => array( 'file', __( 'Not posted', 'facilo-condoclock' ) ),
+			'withdrawn' => array( 'dash', __( 'Withdrawn', 'facilo-condoclock' ) ),
+			'archived'  => array( 'lock', __( 'Archived', 'facilo-condoclock' ) ),
 		);
 		if ( ! isset( $map[ $state ] ) ) {
 			return '';
@@ -532,9 +532,9 @@ class Admin {
 	 */
 	private static function side_notices() {
 		$up = array_slice( Notices::query( 'upcoming', false ), 0, 3 );
-		echo '<div class="ccb-card"><h2>' . esc_html__( 'Upcoming meetings', 'condoclock' ) . '</h2>';
+		echo '<div class="ccb-card"><h2>' . esc_html__( 'Upcoming meetings', 'facilo-condoclock' ) . '</h2>';
 		if ( ! $up ) {
-			echo '<p>' . esc_html__( 'No meetings scheduled right now.', 'condoclock' ) . '</p>';
+			echo '<p>' . esc_html__( 'No meetings scheduled right now.', 'facilo-condoclock' ) . '</p>';
 		}
 		foreach ( $up as $m ) {
 			echo '<div class="ccb-meet"><b>' . esc_html( $m['title'] ) . '</b><span>' . esc_html( condoclock_datetime( $m['ts'] ) . ( $m['place'] ? ' · ' . $m['place'] : '' ) ) . '</span>';
@@ -546,7 +546,7 @@ class Admin {
 			do_action( 'condoclock_board_meeting', $m );
 			echo '</div>';
 		}
-		echo '<a class="ccb-link" href="' . esc_url( admin_url( 'admin.php?page=condoclock-notices' ) ) . '">' . esc_html__( 'Add a notice', 'condoclock' ) . '</a></div>';
+		echo '<a class="ccb-link" href="' . esc_url( admin_url( 'admin.php?page=condoclock-notices' ) ) . '">' . esc_html__( 'Add a notice', 'facilo-condoclock' ) . '</a></div>';
 	}
 
 	/**
@@ -572,7 +572,7 @@ class Admin {
 		$post_to = admin_url( 'admin-post.php' );
 
 		/* translators: %s: statute reference. */
-		$sub = esc_html( $c['hint'] ) . '<br>' . sprintf( esc_html__( 'Statute: %s', 'condoclock' ), '<span class="ccb-mono">' . esc_html( $c['ref'] ) . '</span>' );
+		$sub = esc_html( $c['hint'] ) . '<br>' . sprintf( esc_html__( 'Statute: %s', 'facilo-condoclock' ), '<span class="ccb-mono">' . esc_html( $c['ref'] ) . '</span>' );
 		self::head( $c['name'], $sub, admin_url( 'admin.php?page=condoclock' ) );
 		echo '<div class="ccb-wrap"><div class="ccb-cols"><section class="ccb-list">';
 
@@ -581,42 +581,42 @@ class Admin {
 		if ( ! empty( $c['link_only'] ) ) {
 			echo '<div class="ccb-note warn">';
 			self::icon( 'alert' );
-			echo '<p>' . esc_html__( 'Post a link to each recording, such as a private YouTube or Vimeo link. CondoClock doesn\'t store video files.', 'condoclock' ) . '</p></div>';
+			echo '<p>' . esc_html__( 'Post a link to each recording, such as a private YouTube or Vimeo link. CondoClock doesn\'t store video files.', 'facilo-condoclock' ) . '</p></div>';
 		}
 
 		// Add form.
 		echo '<form id="cc-add" class="ccb-f" method="post" action="' . esc_url( $post_to ) . '" enctype="multipart/form-data">';
 		self::form_start( 'condoclock_add_records' );
 		echo '<input type="hidden" name="category" value="' . esc_attr( $key ) . '">';
-		echo '<h3>' . esc_html__( 'Add files', 'condoclock' ) . '</h3>';
+		echo '<h3>' . esc_html__( 'Add files', 'facilo-condoclock' ) . '</h3>';
 		echo '<label class="ccb-drop">';
 		self::icon( 'up' );
-		echo '<b>' . esc_html__( 'Drop files here, or choose them', 'condoclock' ) . '</b>';
+		echo '<b>' . esc_html__( 'Drop files here, or choose them', 'facilo-condoclock' ) . '</b>';
 		/* translators: %s: file size, such as 64 MB. */
-		echo '<small>' . esc_html( sprintf( __( 'PDF, Word, Excel, images or text. Largest file: %s', 'condoclock' ), condoclock_size( Files::max_size() ) ) ) . '</small>';
+		echo '<small>' . esc_html( sprintf( __( 'PDF, Word, Excel, images or text. Largest file: %s', 'facilo-condoclock' ), condoclock_size( Files::max_size() ) ) ) . '</small>';
 		echo '<input type="file" name="files[]" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.jpg,.jpeg,.png,.gif,.webp"><span class="ccb-picked" aria-live="polite"></span></label>';
 		echo '<div class="ccb-grid2">';
-		echo '<p><label for="cc-title">' . esc_html__( 'Title', 'condoclock' ) . '</label><input type="text" id="cc-title" name="title" maxlength="200"><span class="ccb-hint">' . esc_html__( 'Leave empty to use each file\'s name.', 'condoclock' ) . '</span></p>';
-		echo '<p><label for="cc-received">' . esc_html__( 'Date received or created', 'condoclock' ) . '</label><input type="date" id="cc-received" name="received" value="' . esc_attr( Records::today() ) . '" max="' . esc_attr( Records::today() ) . '" required></p>';
+		echo '<p><label for="cc-title">' . esc_html__( 'Title', 'facilo-condoclock' ) . '</label><input type="text" id="cc-title" name="title" maxlength="200"><span class="ccb-hint">' . esc_html__( 'Leave empty to use each file\'s name.', 'facilo-condoclock' ) . '</span></p>';
+		echo '<p><label for="cc-received">' . esc_html__( 'Date received or created', 'facilo-condoclock' ) . '</label><input type="date" id="cc-received" name="received" value="' . esc_attr( Records::today() ) . '" max="' . esc_attr( Records::today() ) . '" required></p>';
 		echo '</div>';
-		$link_label = ! empty( $c['link_only'] ) ? __( 'Recording link', 'condoclock' ) : __( 'Recording link (optional)', 'condoclock' );
+		$link_label = ! empty( $c['link_only'] ) ? __( 'Recording link', 'facilo-condoclock' ) : __( 'Recording link (optional)', 'facilo-condoclock' );
 		echo '<p><label for="cc-video">' . esc_html( $link_label ) . '</label><input type="url" id="cc-video" name="video" placeholder="https://"></p>';
 		$meetings = array_merge( Notices::query( 'upcoming', false ), Notices::query( 'past', false ) );
 		if ( $meetings ) {
-			echo '<p><label for="cc-meeting">' . esc_html__( 'Meeting (optional)', 'condoclock' ) . '</label><select id="cc-meeting" name="meeting"><option value="0">' . esc_html__( 'None', 'condoclock' ) . '</option>';
+			echo '<p><label for="cc-meeting">' . esc_html__( 'Meeting (optional)', 'facilo-condoclock' ) . '</label><select id="cc-meeting" name="meeting"><option value="0">' . esc_html__( 'None', 'facilo-condoclock' ) . '</option>';
 			foreach ( array_slice( $meetings, 0, 40 ) as $m ) {
 				echo '<option value="' . (int) $m['id'] . '">' . esc_html( $m['title'] . ' · ' . condoclock_date( $m['ts'] ) ) . '</option>';
 			}
 			echo '</select></p>';
 		}
-		echo '<p><label for="cc-note">' . esc_html__( 'Note for owners (optional)', 'condoclock' ) . '</label><textarea id="cc-note" name="note" rows="2" maxlength="500"></textarea></p>';
-		echo '<div class="ccb-actions"><button class="ccb-btn" name="do" value="post">' . esc_html__( 'Post to owners', 'condoclock' ) . '</button><button class="ccb-btn ghost" name="do" value="save">' . esc_html__( 'Save without posting', 'condoclock' ) . '</button></div>';
+		echo '<p><label for="cc-note">' . esc_html__( 'Note for owners (optional)', 'facilo-condoclock' ) . '</label><textarea id="cc-note" name="note" rows="2" maxlength="500"></textarea></p>';
+		echo '<div class="ccb-actions"><button class="ccb-btn" name="do" value="post">' . esc_html__( 'Post to owners', 'facilo-condoclock' ) . '</button><button class="ccb-btn ghost" name="do" value="save">' . esc_html__( 'Save without posting', 'facilo-condoclock' ) . '</button></div>';
 		echo '</form>';
 
 		// Files.
-		echo '<h3 class="ccb-group">' . esc_html__( 'Files', 'condoclock' ) . '</h3>';
+		echo '<h3 class="ccb-group">' . esc_html__( 'Files', 'facilo-condoclock' ) . '</h3>';
 		if ( ! $list ) {
-			echo '<p class="ccb-empty">' . esc_html__( 'Nothing posted yet', 'condoclock' ) . '</p>';
+			echo '<p class="ccb-empty">' . esc_html__( 'Nothing posted yet', 'facilo-condoclock' ) . '</p>';
 		}
 		echo '<ul class="ccc-files">';
 		foreach ( $list as $r ) {
@@ -646,13 +646,13 @@ class Admin {
 		if ( ! $r ) {
 			return;
 		}
-		echo '<dialog class="ccb-dialog" data-autoopen aria-labelledby="cc-check-t"><h2 id="cc-check-t">' . esc_html__( 'Check this file before it goes up', 'condoclock' ) . '</h2>';
+		echo '<dialog class="ccb-dialog" data-autoopen aria-labelledby="cc-check-t"><h2 id="cc-check-t">' . esc_html__( 'Check this file before it goes up', 'facilo-condoclock' ) . '</h2>';
 		self::scan_box( $r );
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		self::form_start( 'condoclock_record' );
 		echo '<input type="hidden" name="record" value="' . (int) $r['id'] . '"><input type="hidden" name="do" value="post">';
-		echo '<p><label><input type="checkbox" name="checked" value="1" required> ' . esc_html__( 'I checked this file', 'condoclock' ) . '</label></p>';
-		echo '<div class="ccb-actions"><button class="ccb-btn">' . esc_html__( 'Post to owners', 'condoclock' ) . '</button><button type="button" class="ccb-btn ghost" data-close>' . esc_html__( 'Not now', 'condoclock' ) . '</button></div></form></dialog>';
+		echo '<p><label><input type="checkbox" name="checked" value="1" required> ' . esc_html__( 'I checked this file', 'facilo-condoclock' ) . '</label></p>';
+		echo '<div class="ccb-actions"><button class="ccb-btn">' . esc_html__( 'Post to owners', 'facilo-condoclock' ) . '</button><button type="button" class="ccb-btn ghost" data-close>' . esc_html__( 'Not now', 'facilo-condoclock' ) . '</button></div></form></dialog>';
 	}
 
 	/**
@@ -695,22 +695,22 @@ class Admin {
 			$bits[] = Files::type_label( $r['file'] ) . ', ' . condoclock_size( $r['file']['size'] );
 		}
 		if ( $r['video'] ) {
-			$bits[] = __( 'Recording link', 'condoclock' );
+			$bits[] = __( 'Recording link', 'facilo-condoclock' );
 		}
 		if ( $r['received'] ) {
 			/* translators: %s: date. */
-			$bits[] = sprintf( __( 'Received %s', 'condoclock' ), condoclock_date( $r['received'] ) );
+			$bits[] = sprintf( __( 'Received %s', 'facilo-condoclock' ), condoclock_date( $r['received'] ) );
 		}
 		if ( 'posted' === $r['status'] && $r['posted'] ) {
 			/* translators: %s: date. */
-			$bits[] = sprintf( __( 'Posted %s', 'condoclock' ), condoclock_date( $r['posted'] ) );
+			$bits[] = sprintf( __( 'Posted %s', 'facilo-condoclock' ), condoclock_date( $r['posted'] ) );
 		}
 		echo esc_html( implode( ' · ', $bits ) ) . '</small>';
 		if ( $r['note'] ) {
 			echo '<small>' . esc_html( $r['note'] ) . '</small>';
 		}
 		if ( $r['versions'] ) {
-			echo '<details class="ccc-more"><summary>' . esc_html__( 'Earlier versions', 'condoclock' ) . '</summary><ul>';
+			echo '<details class="ccc-more"><summary>' . esc_html__( 'Earlier versions', 'facilo-condoclock' ) . '</summary><ul>';
 			foreach ( $r['versions'] as $i => $v ) {
 				echo '<li><a href="' . esc_url( Files::url( $id, 'v' . $i ) ) . '">' . esc_html( $v['file']['name'] ) . '</a> · ' . esc_html( condoclock_date( $v['posted'] ) ) . '</li>';
 			}
@@ -719,15 +719,15 @@ class Admin {
 		echo '</div><div class="ccb-r">';
 		echo self::tag( $r['status'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in tag().
 		if ( $r['file'] ) {
-			echo '<a class="ccb-link" href="' . esc_url( Files::url( $id ) ) . '">' . esc_html__( 'Open', 'condoclock' ) . '</a>';
+			echo '<a class="ccb-link" href="' . esc_url( Files::url( $id ) ) . '">' . esc_html__( 'Open', 'facilo-condoclock' ) . '</a>';
 		}
 
 		$simple = array();
 		if ( 'posted' !== $r['status'] ) {
-			$simple['post'] = array( __( 'Post to owners', 'condoclock' ), '' );
+			$simple['post'] = array( __( 'Post to owners', 'facilo-condoclock' ), '' );
 		}
 		if ( 'posted' === $r['status'] ) {
-			$simple['withdraw'] = array( __( 'Withdraw', 'condoclock' ), 'ghost' );
+			$simple['withdraw'] = array( __( 'Withdraw', 'facilo-condoclock' ), 'ghost' );
 		}
 		foreach ( $simple as $do => $b ) {
 			echo '<form method="post" action="' . esc_url( $post_to ) . '">';
@@ -737,17 +737,17 @@ class Admin {
 		if ( $r['file'] ) {
 			echo '<form class="ccc-inline" method="post" action="' . esc_url( $post_to ) . '" enctype="multipart/form-data">';
 			self::form_start( 'condoclock_record' );
-			echo '<input type="hidden" name="record" value="' . (int) $id . '"><label class="ccb-sr" for="cc-rep-' . (int) $id . '">' . esc_html__( 'New file', 'condoclock' ) . '</label><input type="file" id="cc-rep-' . (int) $id . '" name="file" required>';
-			echo '<button class="ccb-btn small ghost" name="do" value="replace">' . esc_html__( 'Replace file', 'condoclock' ) . '</button></form>';
+			echo '<input type="hidden" name="record" value="' . (int) $id . '"><label class="ccb-sr" for="cc-rep-' . (int) $id . '">' . esc_html__( 'New file', 'facilo-condoclock' ) . '</label><input type="file" id="cc-rep-' . (int) $id . '" name="file" required>';
+			echo '<button class="ccb-btn small ghost" name="do" value="replace">' . esc_html__( 'Replace file', 'facilo-condoclock' ) . '</button></form>';
 		}
-		echo '<button type="button" class="ccb-btn small danger" data-open="cc-del-' . (int) $id . '">' . esc_html__( 'Delete', 'condoclock' ) . '</button>';
-		echo '<dialog class="ccb-dialog" id="cc-del-' . (int) $id . '" aria-labelledby="cc-del-t-' . (int) $id . '"><h2 id="cc-del-t-' . (int) $id . '">' . esc_html__( 'Delete this record?', 'condoclock' ) . '</h2>';
-		echo '<p>' . esc_html__( 'The file and its earlier versions are removed for good. To hide it from owners but keep it, use Withdraw instead.', 'condoclock' ) . '</p>';
+		echo '<button type="button" class="ccb-btn small danger" data-open="cc-del-' . (int) $id . '">' . esc_html__( 'Delete', 'facilo-condoclock' ) . '</button>';
+		echo '<dialog class="ccb-dialog" id="cc-del-' . (int) $id . '" aria-labelledby="cc-del-t-' . (int) $id . '"><h2 id="cc-del-t-' . (int) $id . '">' . esc_html__( 'Delete this record?', 'facilo-condoclock' ) . '</h2>';
+		echo '<p>' . esc_html__( 'The file and its earlier versions are removed for good. To hide it from owners but keep it, use Withdraw instead.', 'facilo-condoclock' ) . '</p>';
 		echo '<form method="post" action="' . esc_url( $post_to ) . '">';
 		self::form_start( 'condoclock_record' );
 		echo '<input type="hidden" name="record" value="' . (int) $id . '"><input type="hidden" name="do" value="delete">';
-		echo '<p class="ccb-f"><label for="cc-conf-' . (int) $id . '">' . esc_html__( 'Type delete to confirm', 'condoclock' ) . '</label><input type="text" id="cc-conf-' . (int) $id . '" name="confirm" autocomplete="off" required pattern="delete"></p>';
-		echo '<div class="ccb-actions"><button class="ccb-btn danger">' . esc_html__( 'Delete', 'condoclock' ) . '</button><button type="button" class="ccb-btn ghost" data-close>' . esc_html__( 'Cancel', 'condoclock' ) . '</button></div></form></dialog>';
+		echo '<p class="ccb-f"><label for="cc-conf-' . (int) $id . '">' . esc_html__( 'Type delete to confirm', 'facilo-condoclock' ) . '</label><input type="text" id="cc-conf-' . (int) $id . '" name="confirm" autocomplete="off" required pattern="delete"></p>';
+		echo '<div class="ccb-actions"><button class="ccb-btn danger">' . esc_html__( 'Delete', 'facilo-condoclock' ) . '</button><button type="button" class="ccb-btn ghost" data-close>' . esc_html__( 'Cancel', 'facilo-condoclock' ) . '</button></div></form></dialog>';
 		echo '</div>';
 		if ( Records::needs_check( $id ) ) {
 			self::scan_box( $r );
@@ -764,20 +764,20 @@ class Admin {
 	 */
 	private static function na_card( $key, $na, $post_to ) {
 		$cur = isset( $na[ $key ] ) ? $na[ $key ] : null;
-		echo '<div class="ccb-card" id="cc-na"><h2>' . esc_html__( 'Not applicable', 'condoclock' ) . '</h2>';
-		echo '<p>' . esc_html__( 'If your association has nothing of this kind, say why. It stops counting as missing.', 'condoclock' ) . '</p>';
+		echo '<div class="ccb-card" id="cc-na"><h2>' . esc_html__( 'Not applicable', 'facilo-condoclock' ) . '</h2>';
+		echo '<p>' . esc_html__( 'If your association has nothing of this kind, say why. It stops counting as missing.', 'facilo-condoclock' ) . '</p>';
 		echo '<form class="ccb-f" method="post" action="' . esc_url( $post_to ) . '">';
 		self::form_start( 'condoclock_na' );
 		echo '<input type="hidden" name="category" value="' . esc_attr( $key ) . '"><input type="hidden" name="from" value="cat">';
-		echo '<p><label for="cc-reason">' . esc_html__( 'Reason', 'condoclock' ) . '</label><textarea id="cc-reason" name="reason" rows="2" maxlength="200" required>' . esc_textarea( $cur ? $cur['reason'] : '' ) . '</textarea><span class="ccb-hint">' . esc_html__( 'Up to 200 characters, such as "No building permits open this year."', 'condoclock' ) . '</span></p>';
+		echo '<p><label for="cc-reason">' . esc_html__( 'Reason', 'facilo-condoclock' ) . '</label><textarea id="cc-reason" name="reason" rows="2" maxlength="200" required>' . esc_textarea( $cur ? $cur['reason'] : '' ) . '</textarea><span class="ccb-hint">' . esc_html__( 'Up to 200 characters, such as "No building permits open this year."', 'facilo-condoclock' ) . '</span></p>';
 		$show = $cur ? ! empty( $cur['show'] ) : true;
-		echo '<p><label><input type="checkbox" name="show" value="1"' . checked( $show, true, false ) . '> ' . esc_html__( 'Show reason to owners', 'condoclock' ) . '</label></p>';
-		echo '<div class="ccb-actions"><button class="ccb-btn ghost">' . esc_html__( 'Mark not applicable', 'condoclock' ) . '</button></div></form>';
+		echo '<p><label><input type="checkbox" name="show" value="1"' . checked( $show, true, false ) . '> ' . esc_html__( 'Show reason to owners', 'facilo-condoclock' ) . '</label></p>';
+		echo '<div class="ccb-actions"><button class="ccb-btn ghost">' . esc_html__( 'Mark not applicable', 'facilo-condoclock' ) . '</button></div></form>';
 		if ( $cur ) {
 			echo '<form method="post" action="' . esc_url( $post_to ) . '">';
 			self::form_start( 'condoclock_na' );
 			echo '<input type="hidden" name="category" value="' . esc_attr( $key ) . '"><input type="hidden" name="from" value="cat"><input type="hidden" name="clear" value="1">';
-			echo '<button class="ccb-link">' . esc_html__( 'It applies after all', 'condoclock' ) . '</button></form>';
+			echo '<button class="ccb-link">' . esc_html__( 'It applies after all', 'facilo-condoclock' ) . '</button></form>';
 		}
 		echo '</div>';
 	}
@@ -788,14 +788,14 @@ class Admin {
 	public static function render_owners() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- tab selection.
 		$tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'owners';
-		$tabs = array( 'owners' => __( 'Owners', 'condoclock' ) );
+		$tabs = array( 'owners' => __( 'Owners', 'facilo-condoclock' ) );
 		/**
 		 * Owners screen tabs. CondoClock Pro adds Access requests and Import.
 		 *
 		 * @param array $tabs key => label.
 		 */
 		$tabs = apply_filters( 'condoclock_owner_tabs', $tabs );
-		self::head( __( 'Owners', 'condoclock' ), esc_html__( 'Owners and association employees who can log in to see the records.', 'condoclock' ) );
+		self::head( __( 'Owners', 'facilo-condoclock' ), esc_html__( 'Owners and association employees who can log in to see the records.', 'facilo-condoclock' ) );
 		echo '<div class="ccb-wrap">';
 		if ( count( $tabs ) > 1 ) {
 			echo '<nav class="ccb-tabs">';
@@ -817,18 +817,18 @@ class Admin {
 		echo '<div class="ccb-cols"><section class="ccb-list">';
 		$owners = Owners::all();
 		if ( ! $owners ) {
-			echo '<p class="ccb-empty">' . esc_html__( 'No owners yet. Add them one by one, or import a list (Pro).', 'condoclock' ) . '</p>';
+			echo '<p class="ccb-empty">' . esc_html__( 'No owners yet. Add them one by one, or import a list (Pro).', 'facilo-condoclock' ) . '</p>';
 		} else {
-			echo '<table class="ccb-table"><thead><tr><th>' . esc_html__( 'Name', 'condoclock' ) . '</th><th>' . esc_html__( 'Unit or lot', 'condoclock' ) . '</th><th>' . esc_html__( 'Last login', 'condoclock' ) . '</th><th><span class="ccb-sr">' . esc_html__( 'Actions', 'condoclock' ) . '</span></th></tr></thead><tbody>';
+			echo '<table class="ccb-table"><thead><tr><th>' . esc_html__( 'Name', 'facilo-condoclock' ) . '</th><th>' . esc_html__( 'Unit or lot', 'facilo-condoclock' ) . '</th><th>' . esc_html__( 'Last login', 'facilo-condoclock' ) . '</th><th><span class="ccb-sr">' . esc_html__( 'Actions', 'facilo-condoclock' ) . '</span></th></tr></thead><tbody>';
 			foreach ( $owners as $u ) {
 				$last = (int) get_user_meta( $u->ID, 'condoclock_last_login', true );
 				$emp  = (bool) get_user_meta( $u->ID, 'condoclock_employee', true );
-				echo '<tr><td><b>' . esc_html( $u->display_name ) . '</b><small>' . esc_html( $u->user_email ) . ( $emp ? ' · ' . esc_html__( 'Employee', 'condoclock' ) : '' ) . '</small></td>';
+				echo '<tr><td><b>' . esc_html( $u->display_name ) . '</b><small>' . esc_html( $u->user_email ) . ( $emp ? ' · ' . esc_html__( 'Employee', 'facilo-condoclock' ) : '' ) . '</small></td>';
 				echo '<td>' . esc_html( (string) get_user_meta( $u->ID, 'condoclock_unit', true ) ) . '</td>';
-				echo '<td>' . esc_html( $last ? condoclock_date( $last ) : __( 'Never', 'condoclock' ) ) . '</td><td>';
+				echo '<td>' . esc_html( $last ? condoclock_date( $last ) : __( 'Never', 'facilo-condoclock' ) ) . '</td><td>';
 				foreach ( array(
-					'resend' => array( __( 'Send login again', 'condoclock' ), 'ghost' ),
-					'remove' => array( __( 'Remove access', 'condoclock' ), 'danger' ),
+					'resend' => array( __( 'Send login again', 'facilo-condoclock' ), 'ghost' ),
+					'remove' => array( __( 'Remove access', 'facilo-condoclock' ), 'danger' ),
 				) as $do => $b ) {
 					echo '<form method="post" action="' . esc_url( $post_to ) . '">';
 					self::form_start( 'condoclock_owner' );
@@ -840,19 +840,19 @@ class Admin {
 		}
 		echo '</section><aside class="ccb-side">';
 
-		echo '<div class="ccb-card"><h2>' . esc_html__( 'Add an owner', 'condoclock' ) . '</h2><p>' . esc_html__( 'They get an email to set their password, then see every posted record.', 'condoclock' ) . '</p>';
+		echo '<div class="ccb-card"><h2>' . esc_html__( 'Add an owner', 'facilo-condoclock' ) . '</h2><p>' . esc_html__( 'They get an email to set their password, then see every posted record.', 'facilo-condoclock' ) . '</p>';
 		echo '<form class="ccb-f" method="post" action="' . esc_url( $post_to ) . '">';
 		self::form_start( 'condoclock_add_owner' );
-		echo '<p><label for="cc-o-name">' . esc_html__( 'Name', 'condoclock' ) . '</label><input type="text" id="cc-o-name" name="name" required maxlength="100"></p>';
-		echo '<p><label for="cc-o-email">' . esc_html__( 'Email', 'condoclock' ) . '</label><input type="email" id="cc-o-email" name="email" required></p>';
-		echo '<p><label for="cc-o-unit">' . esc_html__( 'Unit or lot number', 'condoclock' ) . '</label><input type="text" id="cc-o-unit" name="unit" maxlength="40"></p>';
-		echo '<button class="ccb-btn block">' . esc_html__( 'Add owner', 'condoclock' ) . '</button></form></div>';
+		echo '<p><label for="cc-o-name">' . esc_html__( 'Name', 'facilo-condoclock' ) . '</label><input type="text" id="cc-o-name" name="name" required maxlength="100"></p>';
+		echo '<p><label for="cc-o-email">' . esc_html__( 'Email', 'facilo-condoclock' ) . '</label><input type="email" id="cc-o-email" name="email" required></p>';
+		echo '<p><label for="cc-o-unit">' . esc_html__( 'Unit or lot number', 'facilo-condoclock' ) . '</label><input type="text" id="cc-o-unit" name="unit" maxlength="40"></p>';
+		echo '<button class="ccb-btn block">' . esc_html__( 'Add owner', 'facilo-condoclock' ) . '</button></form></div>';
 
-		echo '<div class="ccb-card"><h2>' . esc_html__( 'Employees', 'condoclock' ) . '</h2><p>' . esc_html__( 'Let a user who works for the association see the records. Enter their username or email.', 'condoclock' ) . '</p>';
+		echo '<div class="ccb-card"><h2>' . esc_html__( 'Employees', 'facilo-condoclock' ) . '</h2><p>' . esc_html__( 'Let a user who works for the association see the records. Enter their username or email.', 'facilo-condoclock' ) . '</p>';
 		echo '<form class="ccb-f" method="post" action="' . esc_url( $post_to ) . '">';
 		self::form_start( 'condoclock_owner' );
-		echo '<input type="hidden" name="do" value="employee"><p><label for="cc-o-login">' . esc_html__( 'Username or email', 'condoclock' ) . '</label><input type="text" id="cc-o-login" name="login" required></p>';
-		echo '<button class="ccb-btn ghost block">' . esc_html__( 'Give access', 'condoclock' ) . '</button></form></div>';
+		echo '<input type="hidden" name="do" value="employee"><p><label for="cc-o-login">' . esc_html__( 'Username or email', 'facilo-condoclock' ) . '</label><input type="text" id="cc-o-login" name="login" required></p>';
+		echo '<button class="ccb-btn ghost block">' . esc_html__( 'Give access', 'facilo-condoclock' ) . '</button></form></div>';
 		echo '</aside></div></div>';
 		self::foot();
 	}
@@ -865,8 +865,8 @@ class Admin {
 		$edit    = isset( $_GET['edit'] ) ? Notices::get( absint( $_GET['edit'] ) ) : null;
 		$post_to = admin_url( 'admin-post.php' );
 		$s       = condoclock_settings();
-		$sub     = $s['notices_public'] ? esc_html__( 'Everyone can see the Notices page.', 'condoclock' ) : esc_html__( 'Only owners can see the Notices page.', 'condoclock' );
-		self::head( __( 'Notices', 'condoclock' ), $sub );
+		$sub     = $s['notices_public'] ? esc_html__( 'Everyone can see the Notices page.', 'facilo-condoclock' ) : esc_html__( 'Only owners can see the Notices page.', 'facilo-condoclock' );
+		self::head( __( 'Notices', 'facilo-condoclock' ), $sub );
 		echo '<div class="ccb-wrap">';
 		$warn = Setup::title_warning();
 		if ( $warn ) {
@@ -876,22 +876,22 @@ class Admin {
 		}
 		echo '<div class="ccb-cols"><section class="ccb-list">';
 		foreach ( array(
-			'upcoming' => __( 'Upcoming', 'condoclock' ),
-			'past'     => __( 'Past notices', 'condoclock' ),
+			'upcoming' => __( 'Upcoming', 'facilo-condoclock' ),
+			'past'     => __( 'Past notices', 'facilo-condoclock' ),
 		) as $when => $label ) {
 			$list = Notices::query( $when, false );
 			echo '<h3 class="ccb-group">' . esc_html( $label ) . '</h3>';
 			if ( ! $list ) {
-				echo '<p class="ccb-empty">' . esc_html__( 'No meetings scheduled right now.', 'condoclock' ) . '</p>';
+				echo '<p class="ccb-empty">' . esc_html__( 'No meetings scheduled right now.', 'facilo-condoclock' ) . '</p>';
 				continue;
 			}
 			echo '<table class="ccb-table"><tbody>';
 			foreach ( array_slice( $list, 0, 'past' === $when ? 20 : 100 ) as $m ) {
 				$docs = array();
 				foreach ( array(
-					'notice' => __( 'Notice', 'condoclock' ),
-					'agenda' => __( 'Agenda', 'condoclock' ),
-					'vote'   => __( 'Documents to be voted on', 'condoclock' ),
+					'notice' => __( 'Notice', 'facilo-condoclock' ),
+					'agenda' => __( 'Agenda', 'facilo-condoclock' ),
+					'vote'   => __( 'Documents to be voted on', 'facilo-condoclock' ),
 				) as $slot => $dl ) {
 					if ( ! empty( $m['docs'][ $slot ] ) ) {
 						$docs[] = '<a href="' . esc_url( Files::url( $m['id'], $slot ) ) . '">' . esc_html( $dl ) . '</a>';
@@ -899,13 +899,13 @@ class Admin {
 				}
 				echo '<tr><td><b>' . esc_html( $m['title'] ) . '</b><small>' . esc_html( condoclock_datetime( $m['ts'] ) . ( $m['place'] ? ' · ' . $m['place'] : '' ) ) . '</small>';
 				if ( ! $m['published'] ) {
-					echo '<small>' . esc_html__( 'Not on the Notices page yet', 'condoclock' ) . '</small>';
+					echo '<small>' . esc_html__( 'Not on the Notices page yet', 'facilo-condoclock' ) . '</small>';
 				}
 				echo '</td><td>' . wp_kses( implode( ' · ', $docs ), self::kses() ) . '</td><td>';
-				echo '<a class="ccb-btn small ghost" href="' . esc_url( admin_url( 'admin.php?page=condoclock-notices&edit=' . $m['id'] ) ) . '">' . esc_html__( 'Edit', 'condoclock' ) . '</a>';
+				echo '<a class="ccb-btn small ghost" href="' . esc_url( admin_url( 'admin.php?page=condoclock-notices&edit=' . $m['id'] ) ) . '">' . esc_html__( 'Edit', 'facilo-condoclock' ) . '</a>';
 				echo '<form method="post" action="' . esc_url( $post_to ) . '">';
 				wp_nonce_field( 'condoclock_notice' );
-				echo '<input type="hidden" name="action" value="condoclock_notice"><input type="hidden" name="meeting" value="' . (int) $m['id'] . '"><button class="ccb-btn small danger" name="do" value="delete">' . esc_html__( 'Delete', 'condoclock' ) . '</button></form>';
+				echo '<input type="hidden" name="action" value="condoclock_notice"><input type="hidden" name="meeting" value="' . (int) $m['id'] . '"><button class="ccb-btn small danger" name="do" value="delete">' . esc_html__( 'Delete', 'facilo-condoclock' ) . '</button></form>';
 				echo '</td></tr>';
 			}
 			echo '</tbody></table>';
@@ -930,37 +930,37 @@ class Admin {
 			$date = $dt->format( 'Y-m-d' );
 			$time = $dt->format( 'H:i' );
 		}
-		echo '<div class="ccb-card"><h2>' . esc_html( $m ? __( 'Edit notice', 'condoclock' ) : __( 'Add a notice', 'condoclock' ) ) . '</h2>';
+		echo '<div class="ccb-card"><h2>' . esc_html( $m ? __( 'Edit notice', 'facilo-condoclock' ) : __( 'Add a notice', 'facilo-condoclock' ) ) . '</h2>';
 		echo '<form class="ccb-f" method="post" action="' . esc_url( $post_to ) . '" enctype="multipart/form-data">';
 		wp_nonce_field( 'condoclock_notice' );
 		echo '<input type="hidden" name="action" value="condoclock_notice"><input type="hidden" name="do" value="save"><input type="hidden" name="from" value="condoclock-notices">';
 		if ( $m ) {
 			echo '<input type="hidden" name="meeting" value="' . (int) $m['id'] . '">';
 		}
-		echo '<p><label for="cc-n-title">' . esc_html__( 'Meeting title', 'condoclock' ) . '</label><input type="text" id="cc-n-title" name="title" required maxlength="160" value="' . esc_attr( $m ? $m['title'] : '' ) . '" placeholder="' . esc_attr__( 'Board meeting', 'condoclock' ) . '"></p>';
-		echo '<p><label for="cc-n-type">' . esc_html__( 'Type', 'condoclock' ) . '</label><select id="cc-n-type" name="type">';
+		echo '<p><label for="cc-n-title">' . esc_html__( 'Meeting title', 'facilo-condoclock' ) . '</label><input type="text" id="cc-n-title" name="title" required maxlength="160" value="' . esc_attr( $m ? $m['title'] : '' ) . '" placeholder="' . esc_attr__( 'Board meeting', 'facilo-condoclock' ) . '"></p>';
+		echo '<p><label for="cc-n-type">' . esc_html__( 'Type', 'facilo-condoclock' ) . '</label><select id="cc-n-type" name="type">';
 		foreach ( Rules::meeting_types() as $k => $t ) {
 			echo '<option value="' . esc_attr( $k ) . '"' . selected( $m ? $m['type'] : 'board', $k, false ) . '>' . esc_html( is_array( $t ) ? $t['name'] : $t ) . '</option>';
 		}
 		echo '</select></p>';
-		echo '<div class="ccb-grid2"><p><label for="cc-n-date">' . esc_html__( 'Date', 'condoclock' ) . '</label><input type="date" id="cc-n-date" name="date" required value="' . esc_attr( $date ) . '"></p>';
-		echo '<p><label for="cc-n-time">' . esc_html__( 'Time', 'condoclock' ) . '</label><input type="time" id="cc-n-time" name="time" required value="' . esc_attr( $time ) . '"></p></div>';
-		echo '<p><label for="cc-n-place">' . esc_html__( 'Place', 'condoclock' ) . '</label><input type="text" id="cc-n-place" name="place" maxlength="200" value="' . esc_attr( $m ? $m['place'] : '' ) . '" placeholder="' . esc_attr__( 'Clubhouse, 2nd floor', 'condoclock' ) . '"></p>';
-		echo '<p><label for="cc-n-video">' . esc_html__( 'Video link (optional)', 'condoclock' ) . '</label><input type="url" id="cc-n-video" name="video" value="' . esc_attr( $m ? $m['video'] : '' ) . '" placeholder="https://"></p>';
+		echo '<div class="ccb-grid2"><p><label for="cc-n-date">' . esc_html__( 'Date', 'facilo-condoclock' ) . '</label><input type="date" id="cc-n-date" name="date" required value="' . esc_attr( $date ) . '"></p>';
+		echo '<p><label for="cc-n-time">' . esc_html__( 'Time', 'facilo-condoclock' ) . '</label><input type="time" id="cc-n-time" name="time" required value="' . esc_attr( $time ) . '"></p></div>';
+		echo '<p><label for="cc-n-place">' . esc_html__( 'Place', 'facilo-condoclock' ) . '</label><input type="text" id="cc-n-place" name="place" maxlength="200" value="' . esc_attr( $m ? $m['place'] : '' ) . '" placeholder="' . esc_attr__( 'Clubhouse, 2nd floor', 'facilo-condoclock' ) . '"></p>';
+		echo '<p><label for="cc-n-video">' . esc_html__( 'Video link (optional)', 'facilo-condoclock' ) . '</label><input type="url" id="cc-n-video" name="video" value="' . esc_attr( $m ? $m['video'] : '' ) . '" placeholder="https://"></p>';
 		foreach ( array(
-			'notice' => __( 'Notice file', 'condoclock' ),
-			'agenda' => __( 'Agenda file', 'condoclock' ),
-			'vote'   => __( 'Documents to be voted on', 'condoclock' ),
+			'notice' => __( 'Notice file', 'facilo-condoclock' ),
+			'agenda' => __( 'Agenda file', 'facilo-condoclock' ),
+			'vote'   => __( 'Documents to be voted on', 'facilo-condoclock' ),
 		) as $slot => $label ) {
 			$have = $m && ! empty( $m['docs'][ $slot ] );
 			echo '<p><label for="cc-n-' . esc_attr( $slot ) . '">' . esc_html( $label ) . '</label><input type="file" id="cc-n-' . esc_attr( $slot ) . '" name="doc_' . esc_attr( $slot ) . '">';
 			if ( $have ) {
 				/* translators: %s: file name. */
-				echo '<span class="ccb-hint">' . esc_html( sprintf( __( 'Now: %s. Choose a file to replace it.', 'condoclock' ), $m['docs'][ $slot ]['name'] ) ) . '</span>';
+				echo '<span class="ccb-hint">' . esc_html( sprintf( __( 'Now: %s. Choose a file to replace it.', 'facilo-condoclock' ), $m['docs'][ $slot ]['name'] ) ) . '</span>';
 			}
 			echo '</p>';
 		}
-		echo '<button class="ccb-btn block">' . esc_html__( 'Save notice', 'condoclock' ) . '</button></form></div>';
+		echo '<button class="ccb-btn block">' . esc_html__( 'Save notice', 'facilo-condoclock' ) . '</button></form></div>';
 	}
 
 	/**
@@ -968,7 +968,7 @@ class Admin {
 	 */
 	public static function handle_settings() {
 		if ( ! condoclock_can_manage() ) {
-			wp_die( esc_html__( 'You are not allowed to do this.', 'condoclock' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to do this.', 'facilo-condoclock' ), 403 );
 		}
 		check_admin_referer( 'condoclock_settings' );
 		$presets = Blocks::presets();
@@ -1003,22 +1003,22 @@ class Admin {
 	 */
 	public static function render_settings() {
 		$s = condoclock_settings();
-		self::head( __( 'Settings', 'condoclock' ), self::sub_line() );
+		self::head( __( 'Settings', 'facilo-condoclock' ), self::sub_line() );
 		echo '<div class="ccb-wrap"><form class="ccb-card ccb-f" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		self::form_start( 'condoclock_settings' );
 
-		echo '<h2>' . esc_html__( 'Association', 'condoclock' ) . '</h2>';
-		echo '<p><label for="cc-s-name">' . esc_html__( 'Association name', 'condoclock' ) . '</label><input type="text" id="cc-s-name" name="name" maxlength="120" value="' . esc_attr( $s['name'] ) . '"></p>';
-		echo '<p><a class="ccb-link" href="' . esc_url( Setup::url( 1 ) ) . '">' . esc_html__( 'Change the association type or size (runs setup again)', 'condoclock' ) . '</a></p>';
+		echo '<h2>' . esc_html__( 'Association', 'facilo-condoclock' ) . '</h2>';
+		echo '<p><label for="cc-s-name">' . esc_html__( 'Association name', 'facilo-condoclock' ) . '</label><input type="text" id="cc-s-name" name="name" maxlength="120" value="' . esc_attr( $s['name'] ) . '"></p>';
+		echo '<p><a class="ccb-link" href="' . esc_url( Setup::url( 1 ) ) . '">' . esc_html__( 'Change the association type or size (runs setup again)', 'facilo-condoclock' ) . '</a></p>';
 
-		echo '<h2>' . esc_html__( 'Notices page', 'condoclock' ) . '</h2><fieldset><legend class="ccb-sr">' . esc_html__( 'Who can see notices', 'condoclock' ) . '</legend>';
-		echo '<p><label><input type="radio" name="notices_public" value="1"' . checked( (bool) $s['notices_public'], true, false ) . '> ' . esc_html__( 'Public', 'condoclock' ) . '</label><br><label><input type="radio" name="notices_public" value=""' . checked( (bool) $s['notices_public'], false, false ) . '> ' . esc_html__( 'Owners only', 'condoclock' ) . '</label></p>';
-		echo '<p class="ccb-hint">' . esc_html__( 'The statute asks for notices in plain view on the front page or on a page called Notices linked from it.', 'condoclock' ) . '</p></fieldset>';
+		echo '<h2>' . esc_html__( 'Notices page', 'facilo-condoclock' ) . '</h2><fieldset><legend class="ccb-sr">' . esc_html__( 'Who can see notices', 'facilo-condoclock' ) . '</legend>';
+		echo '<p><label><input type="radio" name="notices_public" value="1"' . checked( (bool) $s['notices_public'], true, false ) . '> ' . esc_html__( 'Public', 'facilo-condoclock' ) . '</label><br><label><input type="radio" name="notices_public" value=""' . checked( (bool) $s['notices_public'], false, false ) . '> ' . esc_html__( 'Owners only', 'facilo-condoclock' ) . '</label></p>';
+		echo '<p class="ccb-hint">' . esc_html__( 'The statute asks for notices in plain view on the front page or on a page called Notices linked from it.', 'facilo-condoclock' ) . '</p></fieldset>';
 
-		echo '<h2>' . esc_html__( 'Owners\' records page', 'condoclock' ) . '</h2>';
-		echo '<p><label><input type="checkbox" name="show_na_reason" value="1"' . checked( (bool) $s['show_na_reason'], true, false ) . '> ' . esc_html__( 'Show owners why a category is not applicable', 'condoclock' ) . '</label></p>';
+		echo '<h2>' . esc_html__( 'Owners\' records page', 'facilo-condoclock' ) . '</h2>';
+		echo '<p><label><input type="checkbox" name="show_na_reason" value="1"' . checked( (bool) $s['show_na_reason'], true, false ) . '> ' . esc_html__( 'Show owners why a category is not applicable', 'facilo-condoclock' ) . '</label></p>';
 
-		echo '<h2>' . esc_html__( 'Look', 'condoclock' ) . '</h2><div class="ccw-presets">';
+		echo '<h2>' . esc_html__( 'Look', 'facilo-condoclock' ) . '</h2><div class="ccw-presets">';
 		foreach ( Blocks::presets() as $k => $p ) {
 			$locked = ! empty( $p['pro'] ) && ! condoclock_is_pro();
 			echo '<label class="ccw-preset' . ( $locked ? ' locked' : '' ) . '"><input type="radio" name="style" value="' . esc_attr( $k ) . '"' . checked( $s['style'], $k, false ) . disabled( $locked, true, false ) . '><span class="ccw-swat">';
@@ -1035,9 +1035,9 @@ class Admin {
 		 */
 		do_action( 'condoclock_settings_fields', $s );
 
-		echo '<h2>' . esc_html__( 'When you remove the plugin', 'condoclock' ) . '</h2>';
-		echo '<p><label><input type="checkbox" name="delete_on_uninstall" value="1"' . checked( (bool) $s['delete_on_uninstall'], true, false ) . '> ' . esc_html__( 'Delete all data when uninstalled', 'condoclock' ) . '</label><span class="ccb-hint">' . esc_html__( 'Off by default. When on, deleting the plugin also deletes every record, file and setting.', 'condoclock' ) . '</span></p>';
-		echo '<div class="ccb-actions"><button class="ccb-btn">' . esc_html__( 'Save settings', 'condoclock' ) . '</button></div></form></div>';
+		echo '<h2>' . esc_html__( 'When you remove the plugin', 'facilo-condoclock' ) . '</h2>';
+		echo '<p><label><input type="checkbox" name="delete_on_uninstall" value="1"' . checked( (bool) $s['delete_on_uninstall'], true, false ) . '> ' . esc_html__( 'Delete all data when uninstalled', 'facilo-condoclock' ) . '</label><span class="ccb-hint">' . esc_html__( 'Off by default. When on, deleting the plugin also deletes every record, file and setting.', 'facilo-condoclock' ) . '</span></p>';
+		echo '<div class="ccb-actions"><button class="ccb-btn">' . esc_html__( 'Save settings', 'facilo-condoclock' ) . '</button></div></form></div>';
 		self::foot();
 	}
 
@@ -1045,25 +1045,25 @@ class Admin {
 	 * Help screen.
 	 */
 	public static function render_help() {
-		self::head( __( 'Help', 'condoclock' ), self::sub_line() );
+		self::head( __( 'Help', 'facilo-condoclock' ), self::sub_line() );
 		echo '<div class="ccb-wrap"><div class="ccb-note warn">';
 		self::icon( 'alert' );
-		echo '<p>' . esc_html__( 'CondoClock helps you keep records organised and on time. It isn\'t legal advice: your association\'s attorney decides what your documents and deadlines are.', 'condoclock' ) . '</p></div>';
-		echo '<section class="ccb-card"><h2>' . esc_html__( 'What each category means', 'condoclock' ) . '</h2>';
+		echo '<p>' . esc_html__( 'CondoClock helps you keep records organised and on time. It isn\'t legal advice: your association\'s attorney decides what your documents and deadlines are.', 'facilo-condoclock' ) . '</p></div>';
+		echo '<section class="ccb-card"><h2>' . esc_html__( 'What each category means', 'facilo-condoclock' ) . '</h2>';
 		/* translators: %s: statute reference. */
-		echo '<p>' . esc_html( sprintf( __( 'Section %s lists these records. Rules as of the date shown above.', 'condoclock' ), Rules::list_ref() ) ) . '</p>';
+		echo '<p>' . esc_html( sprintf( __( 'Section %s lists these records. Rules as of the date shown above.', 'facilo-condoclock' ), Rules::list_ref() ) ) . '</p>';
 		echo '<table class="ccb-table"><tbody>';
 		foreach ( Rules::categories() as $c ) {
 			echo '<tr><td class="ccb-mono">' . esc_html( $c['short'] ) . '</td><td><b>' . esc_html( $c['name'] ) . '</b><small>' . esc_html( $c['hint'] ) . '</small></td><td class="ccb-mono">' . esc_html( $c['ref'] ) . '</td></tr>';
 		}
 		echo '</tbody></table></section>';
-		echo '<section class="ccb-card"><h2>' . esc_html__( 'Good to know', 'condoclock' ) . '</h2><ul>';
+		echo '<section class="ccb-card"><h2>' . esc_html__( 'Good to know', 'facilo-condoclock' ) . '</h2><ul>';
 		$tips = array(
-			__( 'Owners log in on the Owners\' Records page. Add them on the Owners screen and they get an email to set a password.', 'condoclock' ),
-			__( 'Files are kept in a private folder and only sent to logged-in owners. The Status screen tests this.', 'condoclock' ),
-			__( 'Replacing a file keeps the old one under "Earlier versions", so owners can see what changed.', 'condoclock' ),
-			__( 'Withdraw hides a record from owners without deleting it.', 'condoclock' ),
-			__( 'The Notices page lists upcoming meetings, soonest first. Past meetings move to "Past notices" after they start.', 'condoclock' ),
+			__( 'Owners log in on the Owners\' Records page. Add them on the Owners screen and they get an email to set a password.', 'facilo-condoclock' ),
+			__( 'Files are kept in a private folder and only sent to logged-in owners. The Status screen tests this.', 'facilo-condoclock' ),
+			__( 'Replacing a file keeps the old one under "Earlier versions", so owners can see what changed.', 'facilo-condoclock' ),
+			__( 'Withdraw hides a record from owners without deleting it.', 'facilo-condoclock' ),
+			__( 'The Notices page lists upcoming meetings, soonest first. Past meetings move to "Past notices" after they start.', 'facilo-condoclock' ),
 		);
 		foreach ( $tips as $t ) {
 			echo '<li>' . esc_html( $t ) . '</li>';
@@ -1090,23 +1090,23 @@ class Admin {
 	 * Pro tab (Free only).
 	 */
 	public static function render_pro() {
-		self::head( __( 'Get Pro', 'condoclock' ), '' );
-		echo '<div class="ccb-wrap"><section class="ccb-card ccp"><h2>' . esc_html__( 'Stay ahead of every deadline', 'condoclock' ) . '</h2><ul>';
+		self::head( __( 'Get Pro', 'facilo-condoclock' ), '' );
+		echo '<div class="ccb-wrap"><section class="ccb-card ccp"><h2>' . esc_html__( 'Stay ahead of every deadline', 'facilo-condoclock' ) . '</h2><ul>';
 		$lines = array(
-			__( 'See what\'s due before it\'s late, with a clock on every record.', 'condoclock' ),
-			__( 'Post meeting notices with a countdown, and get reminders until they\'re up.', 'condoclock' ),
-			__( 'Let owners request a login, and approve it in one click.', 'condoclock' ),
-			__( 'Keep a dated history you can export when someone asks.', 'condoclock' ),
-			__( 'Catch emails, phone numbers and other private details before a file goes up.', 'condoclock' ),
+			__( 'See what\'s due before it\'s late, with a clock on every record.', 'facilo-condoclock' ),
+			__( 'Post meeting notices with a countdown, and get reminders until they\'re up.', 'facilo-condoclock' ),
+			__( 'Let owners request a login, and approve it in one click.', 'facilo-condoclock' ),
+			__( 'Keep a dated history you can export when someone asks.', 'facilo-condoclock' ),
+			__( 'Catch emails, phone numbers and other private details before a file goes up.', 'facilo-condoclock' ),
 		);
 		foreach ( $lines as $l ) {
 			echo '<li>';
 			self::icon( 'check' );
 			echo esc_html( $l ) . '</li>';
 		}
-		echo '</ul><p class="ccp-price">' . esc_html__( 'USD 149 a year for one association. USD 449 a year for up to 10 (for web designers and managers).', 'condoclock' ) . '</p>';
-		echo '<a class="ccb-btn" href="' . esc_url( self::pro_url() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Get CondoClock Pro', 'condoclock' ) . '</a>';
-		echo '<small>' . esc_html__( '14-day money-back guarantee.', 'condoclock' ) . '</small></section></div>';
+		echo '</ul><p class="ccp-price">' . esc_html__( 'USD 149 a year for one association. USD 449 a year for up to 10 (for web designers and managers).', 'facilo-condoclock' ) . '</p>';
+		echo '<a class="ccb-btn" href="' . esc_url( self::pro_url() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Get CondoClock Pro', 'facilo-condoclock' ) . '</a>';
+		echo '<small>' . esc_html__( '14-day money-back guarantee.', 'facilo-condoclock' ) . '</small></section></div>';
 		self::foot();
 	}
 
@@ -1127,12 +1127,12 @@ class Admin {
 		$sum  = Records::summary();
 		$next = Notices::query( 'upcoming', false );
 		/* translators: %d: number of record types missing. */
-		$line = sprintf( _n( '%d record missing', '%d records missing', $sum['missing'], 'condoclock' ), $sum['missing'] );
+		$line = sprintf( _n( '%d record missing', '%d records missing', $sum['missing'], 'facilo-condoclock' ), $sum['missing'] );
 		if ( $next ) {
 			$days = (int) floor( ( $next[0]['ts'] - time() ) / DAY_IN_SECONDS );
 			/* translators: %d: days until the meeting. */
-			$line .= ', ' . ( $days < 1 ? __( 'next meeting today', 'condoclock' ) : sprintf( _n( 'next meeting in %d day', 'next meeting in %d days', $days, 'condoclock' ), $days ) );
+			$line .= ', ' . ( $days < 1 ? __( 'next meeting today', 'facilo-condoclock' ) : sprintf( _n( 'next meeting in %d day', 'next meeting in %d days', $days, 'facilo-condoclock' ), $days ) );
 		}
-		echo '<p>' . esc_html( $line ) . '</p><p><a href="' . esc_url( admin_url( 'admin.php?page=condoclock' ) ) . '">' . esc_html__( 'Open records', 'condoclock' ) . '</a></p>';
+		echo '<p>' . esc_html( $line ) . '</p><p><a href="' . esc_url( admin_url( 'admin.php?page=condoclock' ) ) . '">' . esc_html__( 'Open records', 'facilo-condoclock' ) . '</a></p>';
 	}
 }
