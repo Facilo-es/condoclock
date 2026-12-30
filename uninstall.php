@@ -36,7 +36,7 @@ if ( WP_Filesystem() ) {
 	$wp_filesystem->delete( $condoclock_up['basedir'] . '/condoclock-private', true );
 }
 
-foreach ( array( 'condoclock_unit', 'condoclock_employee', 'condoclock_invited', 'condoclock_last_login', 'condoclock_approved_by' ) as $condoclock_key ) {
+foreach ( array( 'condoclock_unit', 'condoclock_employee', 'condoclock_invited', 'condoclock_last_login', 'condoclock_approved_by', 'condoclock_dismissed' ) as $condoclock_key ) {
 	delete_metadata( 'user', 0, $condoclock_key, '', true );
 }
 foreach ( array( 'condoclock_owner', 'condoclock_board' ) as $condoclock_role ) {

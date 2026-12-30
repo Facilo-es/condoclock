@@ -4,7 +4,7 @@ Tags: condo, hoa, condominium, homeowners association, meeting notices
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,7 +62,7 @@ No. CondoClock organises and dates your records. Whether a record meets the stat
 
 = My host uses nginx. Are the files safe? =
 
-Nginx ignores the protection file CondoClock puts in the private folder. The Status screen tests this. If files are open, it shows the one rule your host needs to add, and a warning stays on every admin screen until it's fixed.
+Nginx ignores the protection file CondoClock puts in the private folder. The Status screen tests this. If files are open, it shows the one rule your host needs to add, and keeps showing it there until a new test passes.
 
 = What happens to my records if I remove the plugin? =
 
@@ -77,7 +77,14 @@ Nothing, unless you tick "Delete all data when uninstalled" in Settings. It's of
 5. What's due, with a clock on every record (CondoClock Pro).
 6. The privacy check before a file goes up (CondoClock Pro).
 
+== Credits ==
+
+The Geist and Geist Mono fonts (assets/fonts) are by The Geist Project Authors, https://github.com/vercel/geist-font, under the SIL Open Font License 1.1, https://openfontlicense.org.
+
 == Changelog ==
+
+= 1.0.1 =
+* Warnings show only on the CondoClock screens, and each one can be dismissed.
 
 = 1.0.0 =
 * First release.

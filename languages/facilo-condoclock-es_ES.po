@@ -3,7 +3,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Facilo CondoClock 1.0.0\n"
+"Project-Id-Version: Facilo CondoClock 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/facilo-condoclock\n"
 "Last-Translator: Facilo <info@facilo.es>\n"
 "Language-Team: Facilo <info@facilo.es>\n"
@@ -21,10 +21,9 @@ msgid "Facilo CondoClock"
 msgstr "Facilo CondoClock"
 
 #. Plugin URI of the plugin
-#. Author URI of the plugin
 #: facilo-condoclock.php
-msgid "https://facilo.es/"
-msgstr "https://facilo.es/"
+msgid "https://github.com/Facilo-es/condoclock"
+msgstr "https://github.com/Facilo-es/condoclock"
 
 #. Description of the plugin
 #: facilo-condoclock.php
@@ -36,18 +35,23 @@ msgstr "Registros solo para propietarios de condominios y HOA de Florida: cada r
 msgid "Facilo"
 msgstr "Facilo"
 
+#. Author URI of the plugin
+#: facilo-condoclock.php
+msgid "https://facilo.es/"
+msgstr "https://facilo.es/"
+
 #: includes/class-admin.php:47
 #: includes/class-admin.php:49
 #: includes/class-admin.php:128
-#: includes/class-admin.php:234
-#: includes/class-admin.php:376
+#: includes/class-admin.php:291
+#: includes/class-admin.php:433
 #: includes/class-records.php:44
 msgid "Records"
 msgstr "Registros"
 
 #: includes/class-admin.php:50
-#: includes/class-admin.php:235
-#: includes/class-admin.php:869
+#: includes/class-admin.php:292
+#: includes/class-admin.php:926
 #: includes/class-blocks.php:280
 #: includes/class-records.php:45
 #: includes/class-rules.php:171
@@ -57,32 +61,32 @@ msgid "Notices"
 msgstr "Avisos"
 
 #: includes/class-admin.php:51
-#: includes/class-admin.php:236
-#: includes/class-admin.php:791
-#: includes/class-admin.php:798
+#: includes/class-admin.php:293
+#: includes/class-admin.php:848
+#: includes/class-admin.php:855
 msgid "Owners"
 msgstr "Propietarios"
 
 #: includes/class-admin.php:58
-#: includes/class-admin.php:247
-#: includes/class-admin.php:1006
+#: includes/class-admin.php:304
+#: includes/class-admin.php:1065
 msgid "Settings"
 msgstr "Ajustes"
 
 #: includes/class-admin.php:59
-#: includes/class-admin.php:248
+#: includes/class-admin.php:305
 #: includes/class-status.php:128
 msgid "Status"
 msgstr "Estado"
 
 #: includes/class-admin.php:60
-#: includes/class-admin.php:249
-#: includes/class-admin.php:1048
+#: includes/class-admin.php:306
+#: includes/class-admin.php:1107
 msgid "Help"
 msgstr "Ayuda"
 
 #: includes/class-admin.php:62
-#: includes/class-admin.php:1093
+#: includes/class-admin.php:1152
 msgid "Get Pro"
 msgstr "Obtener Pro"
 
@@ -96,108 +100,121 @@ msgstr "Configurar CondoClock"
 msgid "Set up"
 msgstr "Configurar"
 
-#: includes/class-admin.php:144
+#: includes/class-admin.php:163
+msgid "Dismiss"
+msgstr "Descartar"
+
+#: includes/class-admin.php:172
+#: includes/class-admin.php:1030
+#: includes/class-setup.php:211
+#: includes/class-status.php:99
+msgid "You are not allowed to do this."
+msgstr "No tienes permiso para hacer esto."
+
+#: includes/class-admin.php:203
+#: includes/class-admin.php:1198
 msgid "CondoClock: your server shows private files to anyone with the link."
 msgstr "CondoClock: tu servidor muestra los archivos privados a cualquiera que tenga el enlace."
 
-#: includes/class-admin.php:146
+#: includes/class-admin.php:205
+#: includes/class-admin.php:1200
 msgid "See how to fix it"
 msgstr "Ver cómo solucionarlo"
 
-#: includes/class-admin.php:209
+#: includes/class-admin.php:265
 msgid "All records"
 msgstr "Todos los registros"
 
-#: includes/class-admin.php:255
+#: includes/class-admin.php:312
 msgid "CondoClock screens"
 msgstr "Pantallas de CondoClock"
 
 #. translators: %d: number of records.
-#: includes/class-admin.php:274
+#: includes/class-admin.php:331
 #, php-format
 msgid "%d record posted. Owners can see it now."
 msgid_plural "%d records posted. Owners can see them now."
 msgstr[0] "%d registro publicado. Los propietarios ya pueden verlo."
 msgstr[1] "%d registros publicados. Los propietarios ya pueden verlos."
 
-#: includes/class-admin.php:275
+#: includes/class-admin.php:332
 msgid "Saved. Owners won't see it until you post it."
 msgstr "Guardado. Los propietarios no lo verán hasta que lo publiques."
 
-#: includes/class-admin.php:276
+#: includes/class-admin.php:333
 msgid "File replaced. Owners see the new one, and the old one under \"Earlier versions\"."
 msgstr "Archivo reemplazado. Los propietarios ven el nuevo, y el anterior en \"Versiones anteriores\"."
 
-#: includes/class-admin.php:277
+#: includes/class-admin.php:334
 msgid "Withdrawn. Owners no longer see it."
 msgstr "Retirado. Los propietarios ya no lo ven."
 
-#: includes/class-admin.php:278
+#: includes/class-admin.php:335
 msgid "Moved to the archive. Owners no longer see it."
 msgstr "Archivado. Los propietarios ya no lo ven."
 
-#: includes/class-admin.php:279
+#: includes/class-admin.php:336
 msgid "Deleted."
 msgstr "Eliminado."
 
-#: includes/class-admin.php:280
+#: includes/class-admin.php:337
 msgid "Marked not applicable."
 msgstr "Marcado como no aplica."
 
-#: includes/class-admin.php:281
+#: includes/class-admin.php:338
 msgid "This category counts again."
 msgstr "Esta categoría vuelve a contar."
 
-#: includes/class-admin.php:282
+#: includes/class-admin.php:339
 msgid "Owner added. They'll get an email to set their password."
 msgstr "Propietario añadido. Recibirá un correo para crear su contraseña."
 
-#: includes/class-admin.php:283
+#: includes/class-admin.php:340
 msgid "Done. That user can now see the owners' records."
 msgstr "Listo. Ese usuario ya puede ver los registros de los propietarios."
 
-#: includes/class-admin.php:284
+#: includes/class-admin.php:341
 msgid "Access removed. The user account stays."
 msgstr "Acceso retirado. La cuenta de usuario se mantiene."
 
-#: includes/class-admin.php:285
+#: includes/class-admin.php:342
 msgid "Login email sent again."
 msgstr "Correo de acceso enviado de nuevo."
 
-#: includes/class-admin.php:286
+#: includes/class-admin.php:343
 msgid "Notice saved."
 msgstr "Aviso guardado."
 
-#: includes/class-admin.php:287
+#: includes/class-admin.php:344
 msgid "Notice deleted."
 msgstr "Aviso eliminado."
 
-#: includes/class-admin.php:288
+#: includes/class-admin.php:345
 msgid "Settings saved."
 msgstr "Ajustes guardados."
 
-#: includes/class-admin.php:291
+#: includes/class-admin.php:348
 msgid "Add a file or a recording link first."
 msgstr "Primero añade un archivo o un enlace a la grabación."
 
-#: includes/class-admin.php:292
+#: includes/class-admin.php:349
 msgid "Type delete to confirm."
 msgstr "Escribe delete para confirmar."
 
-#: includes/class-admin.php:293
+#: includes/class-admin.php:350
 msgid "Give a reason of up to 200 characters."
 msgstr "Indica un motivo de hasta 200 caracteres."
 
-#: includes/class-admin.php:339
+#: includes/class-admin.php:396
 msgid "HOA"
 msgstr "HOA"
 
-#: includes/class-admin.php:339
+#: includes/class-admin.php:396
 msgid "Condominium"
 msgstr "Condominio"
 
 #. translators: %d: number of units.
-#: includes/class-admin.php:341
+#: includes/class-admin.php:398
 #, php-format
 msgid "%d parcel"
 msgid_plural "%d parcels"
@@ -205,7 +222,7 @@ msgstr[0] "%d parcela"
 msgstr[1] "%d parcelas"
 
 #. translators: %d: number of units.
-#: includes/class-admin.php:341
+#: includes/class-admin.php:398
 #, php-format
 msgid "%d unit"
 msgid_plural "%d units"
@@ -213,600 +230,594 @@ msgstr[0] "%d unidad"
 msgstr[1] "%d unidades"
 
 #. translators: 1: Condominium or HOA, 2: number of units, 3: number of record types, 4: statute reference, 5: rule table date.
-#: includes/class-admin.php:343
+#: includes/class-admin.php:400
 #, php-format
 msgid "%1$s, <b>%2$s</b> · %3$d record types under %4$s · Rules as of %5$s"
 msgstr "%1$s, <b>%2$s</b> · %3$d tipos de registro según %4$s · Reglas vigentes al %5$s"
 
 #. translators: 1: posted, 2: total, 3: not applicable, 4: missing.
-#: includes/class-admin.php:382
+#: includes/class-admin.php:439
 #, php-format
 msgid "%1$d of %2$d posted · %3$d not applicable · %4$d missing"
 msgstr "%1$d de %2$d publicados · %3$d no aplican · %4$d faltan"
 
-#: includes/class-admin.php:400
-#: includes/class-admin.php:422
-#: includes/class-admin.php:515
+#: includes/class-admin.php:457
+#: includes/class-admin.php:479
+#: includes/class-admin.php:572
 msgid "Posted"
 msgstr "Publicado"
 
-#: includes/class-admin.php:401
+#: includes/class-admin.php:458
 msgid "Posted, more due soon"
 msgstr "Publicado, pronto toca más"
 
-#: includes/class-admin.php:402
-#: includes/class-admin.php:421
-#: includes/class-admin.php:517
+#: includes/class-admin.php:459
+#: includes/class-admin.php:478
+#: includes/class-admin.php:574
 msgid "Missing"
 msgstr "Falta"
 
-#: includes/class-admin.php:403
+#: includes/class-admin.php:460
 msgid "Late"
 msgstr "Atrasado"
 
-#: includes/class-admin.php:404
-#: includes/class-admin.php:516
-#: includes/class-admin.php:767
+#: includes/class-admin.php:461
+#: includes/class-admin.php:573
+#: includes/class-admin.php:824
 msgid "Not applicable"
 msgstr "No aplica"
 
-#: includes/class-admin.php:412
+#: includes/class-admin.php:469
 msgid "Start with the documents you already have: the declaration, bylaws, articles and rules. Drag them onto their row."
 msgstr "Empieza con los documentos que ya tienes: la declaración, los estatutos, el acta constitutiva y el reglamento. Arrástralos a su fila."
 
-#: includes/class-admin.php:418
+#: includes/class-admin.php:475
 #: includes/class-blocks.php:157
 msgid "Search records"
 msgstr "Buscar registros"
 
-#: includes/class-admin.php:420
+#: includes/class-admin.php:477
 msgid "All"
 msgstr "Todos"
 
-#: includes/class-admin.php:423
+#: includes/class-admin.php:480
 msgid "N/A"
 msgstr "N/A"
 
-#: includes/class-admin.php:457
+#: includes/class-admin.php:514
 msgid "What's due"
 msgstr "Qué toca publicar"
 
-#: includes/class-admin.php:458
-#: includes/class-admin.php:1096
+#: includes/class-admin.php:515
+#: includes/class-admin.php:1155
 msgid "See what's due before it's late, with a clock on every record."
 msgstr "Ve qué toca publicar antes de que se atrase, con un reloj en cada registro."
 
-#: includes/class-admin.php:459
+#: includes/class-admin.php:516
 msgid "See what Pro adds"
 msgstr "Ver qué añade Pro"
 
 #. translators: 1: date, 2: number of files.
-#: includes/class-admin.php:488
+#: includes/class-admin.php:545
 #, php-format
 msgid "Last posted %1$s · %2$d file"
 msgid_plural "Last posted %1$s · %2$d files"
 msgstr[0] "Última publicación: %1$s · %2$d archivo"
 msgstr[1] "Última publicación: %1$s · %2$d archivos"
 
-#: includes/class-admin.php:492
-#: includes/class-admin.php:619
+#: includes/class-admin.php:549
+#: includes/class-admin.php:676
 msgid "Nothing posted yet"
 msgstr "Aún no hay nada publicado"
 
-#: includes/class-admin.php:494
-#: includes/class-admin.php:591
+#: includes/class-admin.php:551
+#: includes/class-admin.php:648
 msgid "Add files"
 msgstr "Añadir archivos"
 
-#: includes/class-admin.php:495
-#: includes/class-admin.php:775
+#: includes/class-admin.php:552
+#: includes/class-admin.php:832
 msgid "Mark not applicable"
 msgstr "Marcar como no aplica"
 
-#: includes/class-admin.php:497
+#: includes/class-admin.php:554
 msgid "View"
 msgstr "Ver"
 
-#: includes/class-admin.php:520
+#: includes/class-admin.php:577
 msgid "Not posted"
 msgstr "Sin publicar"
 
-#: includes/class-admin.php:521
+#: includes/class-admin.php:578
 msgid "Withdrawn"
 msgstr "Retirado"
 
-#: includes/class-admin.php:522
+#: includes/class-admin.php:579
 msgid "Archived"
 msgstr "Archivado"
 
-#: includes/class-admin.php:535
+#: includes/class-admin.php:592
 #: includes/class-blocks.php:228
 msgid "Upcoming meetings"
 msgstr "Próximas reuniones"
 
-#: includes/class-admin.php:537
-#: includes/class-admin.php:885
+#: includes/class-admin.php:594
+#: includes/class-admin.php:944
 #: includes/class-blocks.php:286
 msgid "No meetings scheduled right now."
 msgstr "No hay reuniones programadas por ahora."
 
-#: includes/class-admin.php:549
-#: includes/class-admin.php:933
+#: includes/class-admin.php:606
+#: includes/class-admin.php:992
 msgid "Add a notice"
 msgstr "Añadir un aviso"
 
 #. translators: %s: statute reference.
-#: includes/class-admin.php:575
+#: includes/class-admin.php:632
 #, php-format
 msgid "Statute: %s"
 msgstr "Ley: %s"
 
-#: includes/class-admin.php:584
+#: includes/class-admin.php:641
 msgid "Post a link to each recording, such as a private YouTube or Vimeo link. CondoClock doesn't store video files."
 msgstr "Publica un enlace a cada grabación, por ejemplo un enlace privado de YouTube o Vimeo. CondoClock no guarda archivos de video."
 
-#: includes/class-admin.php:594
+#: includes/class-admin.php:651
 msgid "Drop files here, or choose them"
 msgstr "Suelta los archivos aquí o elígelos"
 
 #. translators: %s: file size, such as 64 MB.
-#: includes/class-admin.php:596
+#: includes/class-admin.php:653
 #, php-format
 msgid "PDF, Word, Excel, images or text. Largest file: %s"
 msgstr "PDF, Word, Excel, imágenes o texto. Tamaño máximo por archivo: %s"
 
-#: includes/class-admin.php:599
+#: includes/class-admin.php:656
 msgid "Title"
 msgstr "Título"
 
-#: includes/class-admin.php:599
+#: includes/class-admin.php:656
 msgid "Leave empty to use each file's name."
 msgstr "Déjalo vacío para usar el nombre de cada archivo."
 
-#: includes/class-admin.php:600
+#: includes/class-admin.php:657
 msgid "Date received or created"
 msgstr "Fecha de recepción o creación"
 
-#: includes/class-admin.php:602
-#: includes/class-admin.php:698
+#: includes/class-admin.php:659
+#: includes/class-admin.php:755
 msgid "Recording link"
 msgstr "Enlace a la grabación"
 
-#: includes/class-admin.php:602
+#: includes/class-admin.php:659
 msgid "Recording link (optional)"
 msgstr "Enlace a la grabación (opcional)"
 
-#: includes/class-admin.php:606
+#: includes/class-admin.php:663
 msgid "Meeting (optional)"
 msgstr "Reunión (opcional)"
 
-#: includes/class-admin.php:606
+#: includes/class-admin.php:663
 msgid "None"
 msgstr "Ninguna"
 
-#: includes/class-admin.php:612
+#: includes/class-admin.php:669
 msgid "Note for owners (optional)"
 msgstr "Nota para los propietarios (opcional)"
 
-#: includes/class-admin.php:613
-#: includes/class-admin.php:655
-#: includes/class-admin.php:727
+#: includes/class-admin.php:670
+#: includes/class-admin.php:712
+#: includes/class-admin.php:784
 msgid "Post to owners"
 msgstr "Publicar para los propietarios"
 
-#: includes/class-admin.php:613
+#: includes/class-admin.php:670
 msgid "Save without posting"
 msgstr "Guardar sin publicar"
 
-#: includes/class-admin.php:617
+#: includes/class-admin.php:674
 msgid "Files"
 msgstr "Archivos"
 
-#: includes/class-admin.php:649
+#: includes/class-admin.php:706
 msgid "Check this file before it goes up"
 msgstr "Revisa este archivo antes de publicarlo"
 
-#: includes/class-admin.php:654
+#: includes/class-admin.php:711
 msgid "I checked this file"
 msgstr "Ya revisé este archivo"
 
-#: includes/class-admin.php:655
+#: includes/class-admin.php:712
 msgid "Not now"
 msgstr "Ahora no"
 
 #. translators: %s: date.
-#: includes/class-admin.php:702
+#: includes/class-admin.php:759
 #, php-format
 msgid "Received %s"
 msgstr "Recibido el %s"
 
 #. translators: %s: date.
-#: includes/class-admin.php:706
+#: includes/class-admin.php:763
 #: includes/class-blocks.php:191
 #: includes/class-blocks.php:210
 #, php-format
 msgid "Posted %s"
 msgstr "Publicado el %s"
 
-#: includes/class-admin.php:713
+#: includes/class-admin.php:770
 #: includes/class-blocks.php:207
 msgid "Earlier versions"
 msgstr "Versiones anteriores"
 
-#: includes/class-admin.php:722
+#: includes/class-admin.php:779
 msgid "Open"
 msgstr "Abrir"
 
-#: includes/class-admin.php:730
+#: includes/class-admin.php:787
 msgid "Withdraw"
 msgstr "Retirar"
 
-#: includes/class-admin.php:740
+#: includes/class-admin.php:797
 msgid "New file"
 msgstr "Archivo nuevo"
 
-#: includes/class-admin.php:741
+#: includes/class-admin.php:798
 msgid "Replace file"
 msgstr "Reemplazar archivo"
 
-#: includes/class-admin.php:743
-#: includes/class-admin.php:750
-#: includes/class-admin.php:908
+#: includes/class-admin.php:800
+#: includes/class-admin.php:807
+#: includes/class-admin.php:967
 msgid "Delete"
 msgstr "Eliminar"
 
-#: includes/class-admin.php:744
+#: includes/class-admin.php:801
 msgid "Delete this record?"
 msgstr "¿Eliminar este registro?"
 
-#: includes/class-admin.php:745
+#: includes/class-admin.php:802
 msgid "The file and its earlier versions are removed for good. To hide it from owners but keep it, use Withdraw instead."
 msgstr "El archivo y sus versiones anteriores se borran para siempre. Para ocultarlo a los propietarios sin perderlo, usa Retirar."
 
-#: includes/class-admin.php:749
+#: includes/class-admin.php:806
 msgid "Type delete to confirm"
 msgstr "Escribe delete para confirmar"
 
-#: includes/class-admin.php:750
+#: includes/class-admin.php:807
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: includes/class-admin.php:768
+#: includes/class-admin.php:825
 msgid "If your association has nothing of this kind, say why. It stops counting as missing."
 msgstr "Si tu asociación no tiene nada de este tipo, explica por qué. Dejará de contar como faltante."
 
-#: includes/class-admin.php:772
+#: includes/class-admin.php:829
 msgid "Reason"
 msgstr "Motivo"
 
-#: includes/class-admin.php:772
+#: includes/class-admin.php:829
 msgid "Up to 200 characters, such as \"No building permits open this year.\""
 msgstr "Hasta 200 caracteres, por ejemplo \"Este año no hay permisos de obra abiertos.\""
 
-#: includes/class-admin.php:774
+#: includes/class-admin.php:831
 msgid "Show reason to owners"
 msgstr "Mostrar el motivo a los propietarios"
 
-#: includes/class-admin.php:780
+#: includes/class-admin.php:837
 msgid "It applies after all"
 msgstr "Sí aplica"
 
-#: includes/class-admin.php:798
+#: includes/class-admin.php:855
 msgid "Owners and association employees who can log in to see the records."
 msgstr "Propietarios y empleados de la asociación que pueden iniciar sesión para ver los registros."
 
-#: includes/class-admin.php:820
+#: includes/class-admin.php:877
 msgid "No owners yet. Add them one by one, or import a list (Pro)."
 msgstr "Aún no hay propietarios. Añádelos uno por uno o importa una lista (Pro)."
 
-#: includes/class-admin.php:822
-#: includes/class-admin.php:846
+#: includes/class-admin.php:879
+#: includes/class-admin.php:903
 msgid "Name"
 msgstr "Nombre"
 
-#: includes/class-admin.php:822
+#: includes/class-admin.php:879
 msgid "Unit or lot"
 msgstr "Unidad o lote"
 
-#: includes/class-admin.php:822
+#: includes/class-admin.php:879
 msgid "Last login"
 msgstr "Último acceso"
 
-#: includes/class-admin.php:822
+#: includes/class-admin.php:879
 msgid "Actions"
 msgstr "Acciones"
 
-#: includes/class-admin.php:826
+#: includes/class-admin.php:883
 msgid "Employee"
 msgstr "Empleado"
 
-#: includes/class-admin.php:828
+#: includes/class-admin.php:885
 msgid "Never"
 msgstr "Nunca"
 
-#: includes/class-admin.php:830
+#: includes/class-admin.php:887
 msgid "Send login again"
 msgstr "Reenviar acceso"
 
-#: includes/class-admin.php:831
+#: includes/class-admin.php:888
 msgid "Remove access"
 msgstr "Quitar acceso"
 
-#: includes/class-admin.php:843
+#: includes/class-admin.php:900
 msgid "Add an owner"
 msgstr "Añadir un propietario"
 
-#: includes/class-admin.php:843
+#: includes/class-admin.php:900
 msgid "They get an email to set their password, then see every posted record."
 msgstr "Recibe un correo para crear su contraseña y después ve todos los registros publicados."
 
-#: includes/class-admin.php:847
+#: includes/class-admin.php:904
 msgid "Email"
 msgstr "Correo electrónico"
 
-#: includes/class-admin.php:848
+#: includes/class-admin.php:905
 #: includes/class-privacy.php:24
 msgid "Unit or lot number"
 msgstr "Número de unidad o lote"
 
-#: includes/class-admin.php:849
+#: includes/class-admin.php:906
 msgid "Add owner"
 msgstr "Añadir propietario"
 
-#: includes/class-admin.php:851
+#: includes/class-admin.php:908
 msgid "Employees"
 msgstr "Empleados"
 
-#: includes/class-admin.php:851
+#: includes/class-admin.php:908
 msgid "Let a user who works for the association see the records. Enter their username or email."
 msgstr "Permite que un usuario que trabaja para la asociación vea los registros. Escribe su nombre de usuario o correo."
 
-#: includes/class-admin.php:854
+#: includes/class-admin.php:911
 msgid "Username or email"
 msgstr "Nombre de usuario o correo"
 
-#: includes/class-admin.php:855
+#: includes/class-admin.php:912
 msgid "Give access"
 msgstr "Dar acceso"
 
-#: includes/class-admin.php:868
+#: includes/class-admin.php:925
 msgid "Everyone can see the Notices page."
 msgstr "Todos pueden ver la página de Avisos."
 
-#: includes/class-admin.php:868
+#: includes/class-admin.php:925
 msgid "Only owners can see the Notices page."
 msgstr "Solo los propietarios pueden ver la página de Avisos."
 
-#: includes/class-admin.php:879
+#: includes/class-admin.php:938
 msgid "Upcoming"
 msgstr "Próximos"
 
-#: includes/class-admin.php:880
+#: includes/class-admin.php:939
 #: includes/class-blocks.php:304
 msgid "Past notices"
 msgstr "Avisos anteriores"
 
-#: includes/class-admin.php:892
+#: includes/class-admin.php:951
 #: includes/class-blocks.php:321
 msgid "Notice"
 msgstr "Aviso"
 
-#: includes/class-admin.php:893
+#: includes/class-admin.php:952
 #: includes/class-blocks.php:322
 msgid "Agenda"
 msgstr "Orden del día"
 
-#: includes/class-admin.php:894
 #: includes/class-admin.php:953
+#: includes/class-admin.php:1012
 #: includes/class-blocks.php:323
 msgid "Documents to be voted on"
 msgstr "Documentos a votación"
 
-#: includes/class-admin.php:902
+#: includes/class-admin.php:961
 msgid "Not on the Notices page yet"
 msgstr "Aún no está en la página de Avisos"
 
-#: includes/class-admin.php:905
+#: includes/class-admin.php:964
 msgid "Edit"
 msgstr "Editar"
 
-#: includes/class-admin.php:933
+#: includes/class-admin.php:992
 msgid "Edit notice"
 msgstr "Editar aviso"
 
-#: includes/class-admin.php:940
+#: includes/class-admin.php:999
 msgid "Meeting title"
 msgstr "Título de la reunión"
 
-#: includes/class-admin.php:940
+#: includes/class-admin.php:999
 #: includes/class-rules.php:203
 msgid "Board meeting"
 msgstr "Reunión de la junta directiva"
 
-#: includes/class-admin.php:941
+#: includes/class-admin.php:1000
 #: includes/class-setup.php:313
 msgid "Type"
 msgstr "Tipo"
 
-#: includes/class-admin.php:946
+#: includes/class-admin.php:1005
 msgid "Date"
 msgstr "Fecha"
 
-#: includes/class-admin.php:947
+#: includes/class-admin.php:1006
 msgid "Time"
 msgstr "Hora"
 
-#: includes/class-admin.php:948
+#: includes/class-admin.php:1007
 msgid "Place"
 msgstr "Lugar"
 
-#: includes/class-admin.php:948
+#: includes/class-admin.php:1007
 msgid "Clubhouse, 2nd floor"
 msgstr "Casa club, 2.º piso"
 
-#: includes/class-admin.php:949
+#: includes/class-admin.php:1008
 msgid "Video link (optional)"
 msgstr "Enlace de video (opcional)"
 
-#: includes/class-admin.php:951
+#: includes/class-admin.php:1010
 msgid "Notice file"
 msgstr "Archivo del aviso"
 
-#: includes/class-admin.php:952
+#: includes/class-admin.php:1011
 msgid "Agenda file"
 msgstr "Archivo del orden del día"
 
 #. translators: %s: file name.
-#: includes/class-admin.php:959
+#: includes/class-admin.php:1018
 #, php-format
 msgid "Now: %s. Choose a file to replace it."
 msgstr "Actual: %s. Elige un archivo para reemplazarlo."
 
-#: includes/class-admin.php:963
+#: includes/class-admin.php:1022
 msgid "Save notice"
 msgstr "Guardar aviso"
 
-#: includes/class-admin.php:971
-#: includes/class-setup.php:211
-#: includes/class-status.php:99
-msgid "You are not allowed to do this."
-msgstr "No tienes permiso para hacer esto."
-
-#: includes/class-admin.php:1010
+#: includes/class-admin.php:1069
 #: includes/class-setup.php:273
 msgid "Association"
 msgstr "Asociación"
 
-#: includes/class-admin.php:1011
+#: includes/class-admin.php:1070
 #: includes/class-setup.php:312
 msgid "Association name"
 msgstr "Nombre de la asociación"
 
-#: includes/class-admin.php:1012
+#: includes/class-admin.php:1071
 msgid "Change the association type or size (runs setup again)"
 msgstr "Cambiar el tipo o tamaño de la asociación (vuelve a ejecutar la configuración)"
 
-#: includes/class-admin.php:1014
+#: includes/class-admin.php:1073
 msgid "Notices page"
 msgstr "Página de Avisos"
 
-#: includes/class-admin.php:1014
+#: includes/class-admin.php:1073
 msgid "Who can see notices"
 msgstr "Quién puede ver los avisos"
 
-#: includes/class-admin.php:1015
+#: includes/class-admin.php:1074
 msgid "Public"
 msgstr "Público"
 
-#: includes/class-admin.php:1015
+#: includes/class-admin.php:1074
 msgid "Owners only"
 msgstr "Solo propietarios"
 
-#: includes/class-admin.php:1016
+#: includes/class-admin.php:1075
 msgid "The statute asks for notices in plain view on the front page or on a page called Notices linked from it."
 msgstr "La ley pide que los avisos estén a la vista en la página de inicio o en una página llamada Avisos enlazada desde ella."
 
-#: includes/class-admin.php:1018
+#: includes/class-admin.php:1077
 msgid "Owners' records page"
 msgstr "Página de Registros de los propietarios"
 
-#: includes/class-admin.php:1019
+#: includes/class-admin.php:1078
 msgid "Show owners why a category is not applicable"
 msgstr "Mostrar a los propietarios por qué una categoría no aplica"
 
-#: includes/class-admin.php:1021
+#: includes/class-admin.php:1080
 #: includes/class-setup.php:275
 msgid "Look"
 msgstr "Aspecto"
 
-#: includes/class-admin.php:1038
+#: includes/class-admin.php:1097
 msgid "When you remove the plugin"
 msgstr "Al quitar el plugin"
 
-#: includes/class-admin.php:1039
+#: includes/class-admin.php:1098
 msgid "Delete all data when uninstalled"
 msgstr "Eliminar todos los datos al desinstalar"
 
-#: includes/class-admin.php:1039
+#: includes/class-admin.php:1098
 msgid "Off by default. When on, deleting the plugin also deletes every record, file and setting."
 msgstr "Desactivado por defecto. Si lo activas, al borrar el plugin también se borran todos los registros, archivos y ajustes."
 
-#: includes/class-admin.php:1040
+#: includes/class-admin.php:1099
 msgid "Save settings"
 msgstr "Guardar ajustes"
 
-#: includes/class-admin.php:1051
+#: includes/class-admin.php:1110
 msgid "CondoClock helps you keep records organised and on time. It isn't legal advice: your association's attorney decides what your documents and deadlines are."
 msgstr "CondoClock te ayuda a tener los registros ordenados y al día. No es asesoría jurídica: el abogado de tu asociación decide cuáles son tus documentos y plazos."
 
-#: includes/class-admin.php:1052
+#: includes/class-admin.php:1111
 msgid "What each category means"
 msgstr "Qué significa cada categoría"
 
 #. translators: %s: statute reference.
-#: includes/class-admin.php:1054
+#: includes/class-admin.php:1113
 #, php-format
 msgid "Section %s lists these records. Rules as of the date shown above."
 msgstr "La sección %s enumera estos registros. Reglas vigentes a la fecha indicada arriba."
 
-#: includes/class-admin.php:1060
+#: includes/class-admin.php:1119
 msgid "Good to know"
 msgstr "Conviene saber"
 
-#: includes/class-admin.php:1062
+#: includes/class-admin.php:1121
 msgid "Owners log in on the Owners' Records page. Add them on the Owners screen and they get an email to set a password."
 msgstr "Los propietarios inician sesión en la página Registros de los propietarios. Añádelos en la pantalla Propietarios y recibirán un correo para crear su contraseña."
 
-#: includes/class-admin.php:1063
+#: includes/class-admin.php:1122
 msgid "Files are kept in a private folder and only sent to logged-in owners. The Status screen tests this."
 msgstr "Los archivos se guardan en una carpeta privada y solo se envían a propietarios con sesión iniciada. La pantalla Estado lo comprueba."
 
-#: includes/class-admin.php:1064
+#: includes/class-admin.php:1123
 msgid "Replacing a file keeps the old one under \"Earlier versions\", so owners can see what changed."
 msgstr "Al reemplazar un archivo, el anterior queda en \"Versiones anteriores\", así los propietarios ven qué cambió."
 
-#: includes/class-admin.php:1065
+#: includes/class-admin.php:1124
 msgid "Withdraw hides a record from owners without deleting it."
 msgstr "Retirar oculta un registro a los propietarios sin eliminarlo."
 
-#: includes/class-admin.php:1066
+#: includes/class-admin.php:1125
 msgid "The Notices page lists upcoming meetings, soonest first. Past meetings move to \"Past notices\" after they start."
 msgstr "La página de Avisos muestra las próximas reuniones, primero las más cercanas. Cuando una reunión empieza, pasa a \"Avisos anteriores\"."
 
-#: includes/class-admin.php:1094
+#: includes/class-admin.php:1153
 msgid "Stay ahead of every deadline"
 msgstr "Adelántate a cada plazo"
 
-#: includes/class-admin.php:1097
+#: includes/class-admin.php:1156
 msgid "Post meeting notices with a countdown, and get reminders until they're up."
 msgstr "Publica los avisos de reunión con cuenta regresiva y recibe recordatorios hasta que estén publicados."
 
-#: includes/class-admin.php:1098
+#: includes/class-admin.php:1157
 msgid "Let owners request a login, and approve it in one click."
 msgstr "Deja que los propietarios pidan acceso y apruébalo con un clic."
 
-#: includes/class-admin.php:1099
+#: includes/class-admin.php:1158
 msgid "Keep a dated history you can export when someone asks."
 msgstr "Ten un historial con fechas que puedes exportar cuando alguien lo pida."
 
-#: includes/class-admin.php:1100
+#: includes/class-admin.php:1159
 msgid "Catch emails, phone numbers and other private details before a file goes up."
 msgstr "Detecta correos, teléfonos y otros datos privados antes de publicar un archivo."
 
-#: includes/class-admin.php:1107
+#: includes/class-admin.php:1166
 msgid "USD 149 a year for one association. USD 449 a year for up to 10 (for web designers and managers)."
 msgstr "USD 149 al año para una asociación. USD 449 al año para hasta 10 (para diseñadores web y administradores)."
 
-#: includes/class-admin.php:1108
+#: includes/class-admin.php:1167
 msgid "Get CondoClock Pro"
 msgstr "Obtener CondoClock Pro"
 
-#: includes/class-admin.php:1109
+#: includes/class-admin.php:1168
 msgid "14-day money-back guarantee."
 msgstr "Garantía de devolución del dinero de 14 días."
 
 #. translators: %d: number of record types missing.
-#: includes/class-admin.php:1130
+#: includes/class-admin.php:1189
 #, php-format
 msgid "%d record missing"
 msgid_plural "%d records missing"
@@ -814,19 +825,19 @@ msgstr[0] "Falta %d registro"
 msgstr[1] "Faltan %d registros"
 
 #. translators: %d: days until the meeting.
-#: includes/class-admin.php:1134
+#: includes/class-admin.php:1193
 msgid "next meeting today"
 msgstr "próxima reunión hoy"
 
 #. translators: %d: days until the meeting.
-#: includes/class-admin.php:1134
+#: includes/class-admin.php:1193
 #, php-format
 msgid "next meeting in %d day"
 msgid_plural "next meeting in %d days"
 msgstr[0] "próxima reunión en %d día"
 msgstr[1] "próxima reunión en %d días"
 
-#: includes/class-admin.php:1136
+#: includes/class-admin.php:1203
 msgid "Open records"
 msgstr "Abrir registros"
 
@@ -1043,7 +1054,9 @@ msgstr "Añade el archivo o el enlace a la grabación antes de publicar."
 msgid "Say why this category doesn't apply to your association."
 msgstr "Explica por qué esta categoría no aplica a tu asociación."
 
-#: includes/class-records.php:452
+#: includes/class-records.php:518
+#: includes/class-records.php:603
+#: includes/class-records.php:687
 msgid "You don't have permission to manage records."
 msgstr "No tienes permiso para gestionar registros."
 

@@ -21,7 +21,7 @@ class Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'admin_init', array( __CLASS__, 'first_run' ) );
-		add_action( 'admin_notices', array( __CLASS__, 'site_notices' ) );
+		add_action( 'admin_post_condoclock_dismiss', array( __CLASS__, 'handle_dismiss' ) );
 		add_action( 'admin_post_condoclock_settings', array( __CLASS__, 'handle_settings' ) );
 		add_action( 'wp_dashboard_setup', array( __CLASS__, 'dashboard' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( CONDOCLOCK_FILE ), array( __CLASS__, 'action_links' ) );
@@ -131,25 +131,81 @@ class Admin {
 	}
 
 	/**
-	 * Warnings that matter on every admin screen: open private files and a renamed Notices page.
+	 * Is there a failed file protection test this user hasn't dismissed?
+	 *
+	 * @return bool
 	 */
-	public static function site_notices() {
-		if ( ! condoclock_can_manage() || self::is_ours() ) {
+	private static function exposed_open() {
+		$t = get_option( 'condoclock_selftest' );
+		return is_array( $t ) && 'exposed' === $t['result'] && self::dismissed( 'exposed' ) !== (string) $t['time'];
+	}
+
+	/**
+	 * What this user dismissed: the time of the failed test, or the page title warned about.
+	 *
+	 * @param string $what exposed or title.
+	 * @return string
+	 */
+	private static function dismissed( $what ) {
+		$d = get_user_meta( get_current_user_id(), 'condoclock_dismissed', true );
+		return is_array( $d ) && isset( $d[ $what ] ) ? (string) $d[ $what ] : '';
+	}
+
+	/**
+	 * Dismiss link for a warning on our screens.
+	 *
+	 * @param string $what exposed or title.
+	 */
+	private static function dismiss_link( $what ) {
+		printf(
+			'<a class="ccb-dismiss" href="%1$s">%2$s</a>',
+			esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=condoclock_dismiss&what=' . $what ), 'condoclock_dismiss' ) ),
+			esc_html__( 'Dismiss', 'facilo-condoclock' )
+		);
+	}
+
+	/**
+	 * Remembers a dismissed warning. A new failed test, or another title, shows it again.
+	 */
+	public static function handle_dismiss() {
+		if ( ! condoclock_can_manage() ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'facilo-condoclock' ), 403 );
+		}
+		check_admin_referer( 'condoclock_dismiss' );
+		$what = isset( $_GET['what'] ) ? sanitize_key( wp_unslash( $_GET['what'] ) ) : '';
+		$d    = get_user_meta( get_current_user_id(), 'condoclock_dismissed', true );
+		$d    = is_array( $d ) ? $d : array();
+		$t    = get_option( 'condoclock_selftest' );
+		if ( 'exposed' === $what && is_array( $t ) ) {
+			$d['exposed'] = (string) $t['time'];
+		} elseif ( 'title' === $what ) {
+			$d['title'] = md5( Setup::title_warning() );
+		}
+		update_user_meta( get_current_user_id(), 'condoclock_dismissed', $d );
+		$back = wp_get_referer();
+		wp_safe_redirect( $back ? $back : admin_url( 'admin.php?page=condoclock' ) );
+		exit;
+	}
+
+	/**
+	 * Open private files, on our own screens. Status always shows it, with the fix.
+	 */
+	private static function exposed_note() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading the screen name.
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		if ( 'condoclock-status' === $page || ! condoclock_can_manage() || ! self::exposed_open() ) {
 			return;
 		}
-		$t = get_option( 'condoclock_selftest' );
-		if ( is_array( $t ) && 'exposed' === $t['result'] ) {
-			printf(
-				'<div class="notice notice-error"><p><b>%1$s</b> <a href="%2$s">%3$s</a></p></div>',
-				esc_html__( 'CondoClock: your server shows private files to anyone with the link.', 'facilo-condoclock' ),
-				esc_url( admin_url( 'admin.php?page=condoclock-status' ) ),
-				esc_html__( 'See how to fix it', 'facilo-condoclock' )
-			);
-		}
-		$warn = Setup::title_warning();
-		if ( $warn ) {
-			echo '<div class="notice notice-warning"><p>' . esc_html( $warn ) . '</p></div>';
-		}
+		echo '<div class="ccb-wrap ccb-msgs"><div class="ccb-note bad" role="alert">';
+		self::icon( 'alert' );
+		printf(
+			'<p><b>%1$s</b> <a href="%2$s">%3$s</a></p>',
+			esc_html__( 'CondoClock: your server shows private files to anyone with the link.', 'facilo-condoclock' ),
+			esc_url( admin_url( 'admin.php?page=condoclock-status' ) ),
+			esc_html__( 'See how to fix it', 'facilo-condoclock' )
+		);
+		self::dismiss_link( 'exposed' );
+		echo '</div></div>';
 	}
 
 	/**
@@ -215,6 +271,7 @@ class Admin {
 		self::nav();
 		echo '</header>';
 		self::messages();
+		self::exposed_note();
 	}
 
 	/**
@@ -869,10 +926,12 @@ class Admin {
 		self::head( __( 'Notices', 'facilo-condoclock' ), $sub );
 		echo '<div class="ccb-wrap">';
 		$warn = Setup::title_warning();
-		if ( $warn ) {
+		if ( $warn && md5( $warn ) !== self::dismissed( 'title' ) ) {
 			echo '<div class="ccb-note warn">';
 			self::icon( 'alert' );
-			echo '<p>' . esc_html( $warn ) . '</p></div>';
+			echo '<p>' . esc_html( $warn ) . '</p>';
+			self::dismiss_link( 'title' );
+			echo '</div>';
 		}
 		echo '<div class="ccb-cols"><section class="ccb-list">';
 		foreach ( array(
@@ -1132,6 +1191,14 @@ class Admin {
 			$days = (int) floor( ( $next[0]['ts'] - time() ) / DAY_IN_SECONDS );
 			/* translators: %d: days until the meeting. */
 			$line .= ', ' . ( $days < 1 ? __( 'next meeting today', 'facilo-condoclock' ) : sprintf( _n( 'next meeting in %d day', 'next meeting in %d days', $days, 'facilo-condoclock' ), $days ) );
+		}
+		if ( self::exposed_open() ) {
+			printf(
+				'<p><b>%1$s</b> <a href="%2$s">%3$s</a></p>',
+				esc_html__( 'CondoClock: your server shows private files to anyone with the link.', 'facilo-condoclock' ),
+				esc_url( admin_url( 'admin.php?page=condoclock-status' ) ),
+				esc_html__( 'See how to fix it', 'facilo-condoclock' )
+			);
 		}
 		echo '<p>' . esc_html( $line ) . '</p><p><a href="' . esc_url( admin_url( 'admin.php?page=condoclock' ) ) . '">' . esc_html__( 'Open records', 'facilo-condoclock' ) . '</a></p>';
 	}

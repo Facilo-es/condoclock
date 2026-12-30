@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       Facilo CondoClock
- * Plugin URI:        https://facilo.es/
+ * Plugin URI:        https://github.com/Facilo-es/condoclock
  * Description:       Owners-only records for Florida condos and HOAs: every record in its place, dated, with meeting notices on the front page.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Facilo
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CONDOCLOCK_VERSION', '1.0.0' );
+define( 'CONDOCLOCK_VERSION', '1.0.1' );
 define( 'CONDOCLOCK_FILE', __FILE__ );
 define( 'CONDOCLOCK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CONDOCLOCK_URL', plugin_dir_url( __FILE__ ) );
