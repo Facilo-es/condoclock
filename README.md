@@ -1,6 +1,6 @@
 # Facilo CondoClock – Condo & HOA Records and Meeting Notices
 
-**More info:** https://facilo.es/proyectos/condoclock/
+**More info:** https://facilo.es/proyectos/condoclock/en/
 
 **What it is:** a free WordPress plugin that gives your association an owners-only records page and a public meeting notices page.
 
